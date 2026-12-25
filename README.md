@@ -1,6 +1,6 @@
-# KMEN
+<img src="docs/icon.png" width="128" height="128" alt="A deer skull with one green eye over a green whirl">
 
-![KMEN on the FM-1](docs/card.png)
+# KMEN
 
 Free tekno firmware for the **M-VAVE FM-1** groovebox. It plays the moment you switch it on.
 
@@ -11,11 +11,11 @@ Free tekno firmware for the **M-VAVE FM-1** groovebox. It plays the moment you s
 - Everything stays in key. Eight scenes to a project, sixteen projects.
 - A being on the screen that dances to what is playing.
 
-**Play it in the browser:** https://kmen.app · **How to play:** https://kmen.app/play
+**[Play it in the browser](https://kmen.app)** · **[Manual](docs/MANUAL.md)** · **[Cheat sheet, one A4](docs/cheatsheet.pdf)** · **[Download](https://github.com/oliverstej-ux/kmen-fm1/releases/latest)**
 
-| | | |
-|---|---|---|
-| ![Quick guide](docs/guide.png) | ![Before a drop](docs/drop.png) | ![Drops](docs/drops.png) |
+| Before you press PLAY | It dances | Before a drop | Sixteen drops |
+|---|---|---|---|
+| ![Quick guide on the main screen](docs/guide.png) | ![The being dances while the groove plays](docs/card.png) | ![Its bones lie down into a figure](docs/drop.png) | ![The DROPS page](docs/drops.png) |
 
 ## Install
 
@@ -26,6 +26,18 @@ Step by step, over USB from Chrome or Edge: https://kmen.app/install/
 To leave KMEN, install any other firmware over it, or M-VAVE's own. If it does not start: safe mode comes after two failed starts, update mode after four or with REC held at power-on.
 
 It knows both flash chips, `856014` and the newer `B36014`. It answers with the identity `FM-1_236900`.
+
+## Questions
+
+**Will it eat my projects?** What other firmwares saved, possibly. That is what the backup is for.
+
+**Does it use samples?** No. Every sound is worked out while it plays, the voices on the radio too.
+
+**Can I use it without knowing scales?** Yes. Everything stays in key.
+
+**Something moves and I didn't touch it.** The screen says what, in green at the top. SEL + HOME stops all of it.
+
+**It crashed.** Don't switch it off. Open https://kmen.app/install/, "Report a problem" reads the crash record. Send it in an [issue](https://github.com/oliverstej-ux/kmen-fm1/issues) with what you were doing.
 
 ## Build
 
@@ -42,7 +54,7 @@ You need Python 3 with Pillow and JieLi's toolchain. `base/tools/setup_toolchain
 
 KMEN is under the [MPL-2.0](LICENSE). It stands on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (Hügelton Instruments); every part and its licence is in [base/LICENSING.md](base/LICENSING.md).
 
-The code is written and tested together with Claude, an AI made by Anthropic. Direction, taste and the last word belong to the human who plays KMEN.
+KMEN is by spiralshawty. The code is written and tested together with Claude, an AI made by Anthropic. Direction, taste and the last word belong to the human who plays KMEN.
 
 This is independent firmware, not M-VAVE's. You install it at your own risk.
 

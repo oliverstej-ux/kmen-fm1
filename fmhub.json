@@ -1,10 +1,15 @@
 {
   "what": "A live tekno groovebox that plays the moment you switch it on. Eight tracks with 24 sounds each, a kick on four knobs, eight styles from 142 to 195 BPM, dice for new grooves, sixteen drops you hold as long as you can stand it, scenes that melt into each other, and a being that dances to what plays.",
   "displayname": "KMEN",
-  "kinds": ["groove"],
-  "devices": ["m-vave-fm-1"],
+  "author": "spiralshawty",
+  "kinds": [
+    "groove"
+  ],
+  "devices": [
+    "m-vave-fm-1"
+  ],
   "play": "https://kmen.app/sim/",
-  "cheat": "https://kmen.app/play",
+  "cheat": "https://kmen.app/kmen-cheatsheet.pdf",
   "image": "docs/card.png",
   "color": "#ACFF00",
   "sounds": "none"

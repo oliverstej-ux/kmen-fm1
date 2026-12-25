@@ -2,6 +2,7 @@
   "schema": 1,
   "id": "kmen",
   "name": "KMEN",
+  "author": "spiralshawty",
   "license": "MPL-2.0",
   "tagline": "a live tekno machine",
   "description": "Tekno you can play at once: eight tracks, a kick you shape with four knobs, random TRIBE, HYPNOTIC and HARD grooves, and one key for the drop.",
@@ -27,5 +28,6 @@
   "install": "https://kmen.app/install/",
   "site": "https://kmen.app/",
   "screenshot": "docs/card.png",
-  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (Hügelton Instruments)."
+  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (Hügelton Instruments).",
+  "source": "https://github.com/oliverstej-ux/kmen-fm1"
 }
