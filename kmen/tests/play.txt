@@ -171,6 +171,7 @@ wait 40
 expect latch 0
 tap FX
 tap FX
+tap FX
 wait 300
 expect mode 0
 press FX

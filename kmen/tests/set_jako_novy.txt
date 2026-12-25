@@ -1,0 +1,95 @@
+# AS NEW takes the effects too (1.13), again brings them back; on a page of effects SEL tapped puts out just these
+wait 4200
+tap PLAY
+wait 300
+press SEL
+tapkey w0
+release SEL
+wait 100
+turn K1 5
+tap FX
+wait 60
+expect mode 9
+turn K1 10
+turn K2 15
+tap OCT+
+wait 60
+turn K1 8
+turn K3 9
+tapkey w3
+wait 100
+expect kfx0 20
+expect kfx1 30
+expect kbend 8
+expect insel 4
+wait 3200
+shot fx_kick.png
+tap SEL
+wait 100
+expect kfx0 0
+expect kfx1 0
+expect kbend 0
+expect kbx1 0
+expect insel 0
+expect kb0.0 60
+tap SEL
+wait 100
+expect kfx0 20
+expect kbend 8
+expect insel 4
+press SEL
+tapkey w0
+release SEL
+wait 100
+tap HOME
+wait 60
+press SEL
+tapkey w0
+release SEL
+wait 60
+expect mode 7
+tap SEL
+wait 100
+expect kfx0 0
+expect kfx1 0
+expect kbend 0
+expect insel 0
+expect kb0.0 50
+tap SEL
+wait 100
+expect kfx1 30
+expect insel 4
+expect kb0.0 60
+# the effects of the whole
+tap HOME
+wait 60
+tap FX
+wait 60
+expect mode 4
+turn K1 -10
+turn K4 10
+tap OCT+
+wait 60
+turn K1 10
+wait 3300
+shot fx_vse.png
+expect fp0 30
+expect fp3 20
+expect fp4 70
+tap SEL
+wait 100
+expect fp0 50
+expect fp3 0
+expect fp4 50
+expect colour 0
+tap SEL
+wait 100
+expect fp0 30
+expect fp3 20
+expect fp4 70
+tap SEL
+wait 100
+tap SEL
+wait 60
+expect fp0 30
+expect playing 1

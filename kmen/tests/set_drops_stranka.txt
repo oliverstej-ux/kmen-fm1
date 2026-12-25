@@ -1,0 +1,46 @@
+# the second eight drops have a page of their own (1.13): FX four times, no SEL; the breath before a landing, and the answer after a long one
+wait 4200
+tap PLAY
+wait 500
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+expect bank 1
+shot dropy1.png
+tap FX
+wait 100
+expect bank 2
+expect mode 5
+shot dropy2.png
+key w2 down
+wait 1500
+expect gest 11
+key w2 up
+wait 700
+expect gest 0
+expect gdone 1
+tapkey w14
+wait 60
+tapkey w4
+wait 600
+expect gest 13
+shot dropy3.png
+wait 5000
+expect gest 0
+expect gdone 2
+tap OCT-
+wait 60
+expect bank 1
+tap OCT-
+wait 60
+expect bank 0
+tap OCT-
+wait 60
+expect bank 2
+tap FX
+wait 60
+expect mode 0
+expect playing 1

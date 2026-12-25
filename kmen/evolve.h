@@ -98,6 +98,46 @@ static void ev_touch(uint32_t t)         /* the player changed track t (cur): it
 /* the layers a section plays: kick 1, bass 2, hat 4, clap 8, perc 16, acid 32, stab 64, drone 128 */
 static const uint8_t PLANS[8] = {0x57, 0x3F, 0x7F, 0xD7, 0xB7, 0xFF, 0x6F, 0x97};
 
+/* THE AUTOPILOT PLANS A SET (1.13), it does not only throw dice. Pages of thirty-two bars go round in fours: A as it was found, B with A's kick and bass under other
+ * voices, C another ground under B's melodies, and A again, known by then; after that a new A. A page opens full, where the drop has landed, and thins out towards the next one.
+ * AP_WANT: how many tracks each half page has; AP_PLANS the sparse ones; the drops are chosen to suit the style and none comes back within three */
+static const uint8_t AP_WANT[8] = {6, 5, 7, 5, 6, 4, 8, 5}, AP_PLANS[4] = {0x47, 0x93, 0x1B, 0x27};
+static scene_t ap_home;                  /* A */
+static uint8_t ap_page, ap_have, ap_half, ap_were[3];
+static uint32_t bits8(uint32_t v) { uint32_t n = 0; for (; v; v &= v - 1u) n++; return n; }
+static uint32_t ap_layers(void)          /* the next half page's tracks: as many as it wants, not the ones that play now */
+{
+    uint32_t i, best = 99, m = 0xFFu, want = AP_WANT[(ap_page & 3u) * 2u + ap_half];
+    for (i = 0; i < 12u; i++) {
+        uint32_t p = i < 8u ? PLANS[i] : AP_PLANS[i - 8u], n = bits8(p), d = (n > want ? n - want : want - n) * 4u + rnd(4) + (i == ev.plan ? 6u : 0u);
+        if (d < best) { best = d; m = i; }
+    }
+    ev.plan = (uint8_t)m;
+    return m < 8u ? PLANS[m] : AP_PLANS[m - 8u];
+}
+static uint32_t ap_drop(uint32_t st)     /* 1 the old DROP, else a gesture */
+{
+    static const uint8_t G[NST][7] = {{GS_DROP, GS_STACK, GS_GALLOP, GS_CLIMB, GS_FAKE, GS_SINK, GS_ROLL}, {GS_DROP, GS_SINK, GS_DIVE, GS_FALL, GS_STACK, GS_COIL, GS_CHOKE},
+                                      {GS_DROP, GS_CLIMB, GS_ROLL, GS_GALLOP, GS_FAKE, GS_SIREN, GS_FALL}, {GS_DROP, GS_COIL, GS_TRIPLE, GS_SPIN, GS_FAKE, GS_DIVE, GS_ROLL}};
+    uint32_t g;
+    do g = G[st % NST][rnd(7)]; while (g == ap_were[0] || g == ap_were[1] || g == ap_were[2]);
+    ap_were[2] = ap_were[1]; ap_were[1] = ap_were[0]; ap_were[0] = (uint8_t)g;
+    return g;
+}
+static uint32_t ap_turn(scene_t *s, uint32_t style)      /* a page is turned: s is the next one. Gives back its style */
+{
+    static const uint8_t KEEP[4] = {0, 1u << T_KICK | 1u << T_BASS | 1u << T_HAT, 1u << T_ACID | 1u << T_STAB | 1u << T_DRONE, 0};
+    uint32_t t, k, st = style;
+    if (!ap_have) { ap_home = ev.base; ap_have = 1; ap_page = 0; }
+    k = ++ap_page & 3u;
+    if (k == 3u) { *s = ap_home; return ap_home.style; }
+    if (!k && chance(45)) st ^= 4u;      /* a new A: now and then the style's twin */
+    gen_scene(s, st);
+    for (t = 0; t < NT; t++) if (KEEP[k] >> t & 1u) s->t[t] = ev.base.t[t];
+    if (!k) ap_home = *s;
+    return st;
+}
+
 /* the AUTOPILOT at the mixing desk, a bar at a time over a page of thirty-two: the hats and the drums come in dull and open up; while the melody
  * speaks, the drone steps aside; and the last bar before a turn goes without its lows, so that they land on the one. What the player holds is left alone */
 static void ap_desk(uint32_t b, int on)
@@ -135,14 +175,17 @@ static uint8_t ev_gest, ev_gbars, ev_gseen;      /* the AUTOPILOT's own gesture 
 static void ev_bar(void)                 /* once a bar, from the main loop: what the next one brings */
 {
     static scene_t s;
-    uint32_t b = bar_live, n = b + 1u, t, lv = set.evolve, style, hand = 1;
+    uint32_t b = bar_live, n = b + 1u, t, lv = set.evolve, style, hand = 1, mine = 0;
     if (!playing || lv == EV_OFF) {
         ev.drop = 0;
         ev.start = 0;
         ev.last = b;
         ap_desk(b, 0); ap_lives(b, 0);
+        ap_have = ap_page = 0;
         return;
     }
+    if (lv != EV_AUTO) ap_have = ap_page = 0;
+    else if (!ap_have) { ap_home = ev.base; ap_have = 1; ap_page = 0; }      /* A is what it was handed */
     if (b == ev.last)
         return;
     ap_desk(b, lv == EV_AUTO); ap_lives(b, lv == EV_AUTO);
@@ -151,23 +194,22 @@ static void ev_bar(void)                 /* once a bar, from the main loop: what
     ev.last = b;
     style = ev.base.style;
     if (ev.drop && b >= ev.land)
-        ev.drop = 0;                         /* let go: it lands on the next bar */
+        ev.drop = 0, mine = 1;                         /* let go: it lands on the next bar */
     if (ev.start && b >= ev.start) {
         ev.start = 0;
-        if (lv == EV_AUTO && chance(55)) {   /* not always the same: the kick climbs, the beat coils up, all of it drowns or dives */
-            static const uint8_t G[8] = {GS_CLIMB, GS_COIL, GS_SINK, GS_DIVE, GS_FAKE, GS_GALLOP, GS_STACK, GS_ROLL};
-            static const char *const N[8] = {"KICK CLIMBS", "COILS UP", "DROWNS", "DIVES", "FAKE DROP", "GALLOP", "THEY GATHER", "CLAP ROLL"};
-            uint32_t g = rnd(8);
-            ev_gest = G[g]; ev_gbars = (uint8_t)(ev.land > b + 2u ? 4u : 2u); ev_gseen = gs_done;
+        uint32_t g = lv == EV_AUTO ? ap_drop(style & 3u) : 0u;
+        if (g > GS_DROP) {                   /* not always the same: the kick climbs, the beat coils up, all of it drowns or dives */
+            static const char *const N[NGS] = {"", "", "KICK CLIMBS", "COILS UP", "DIVES", "DROWNS", "HALF", "CHOKES", "HUSH", "FAKE DROP", "THE FALL", "GALLOP", "THEY GATHER", "CLAP ROLL", "SPIN BACK", "SIREN", "IN THREES"};
+            ev_gest = (uint8_t)g; ev_gbars = (uint8_t)(ev.land > b + 2u ? 4u : 2u); ev_gseen = gs_done;
             app_say("AUTOPILOT:", N[g]);
             if (chance(40)) vox_want = (uint8_t)(1u + rnd(NVOX));      /* now and then somebody speaks out of the hole */
         } else if (lv == EV_AUTO) { ev.drop = 1; app_say("AUTOPILOT: DROP", ""); }
     }
-    if (fx_on >> FX_DROP & 1u && !ev.drop)
+    if (fx_on >> FX_DROP & 1u && !ev.drop && !mine)      /* (its own, let go just now: up to 1.12 that was taken for the player's, and the page did not turn) */
         return;                              /* the player builds a drop: hands off */
     /* the end of four bars: something happens on the last beat */
-    if (lv == EV_AUTO && n % 16u == 12u && !hand && !flow && !mixing && !ev.drop && n - ev.born >= 10u && (n % 32u == 28u ? chance(80) : chance(25))) {
-        ev.start = n + 2u * rnd(2); ev.land = n + 3u;
+    if (lv == EV_AUTO && n % 16u == 12u && !hand && !flow && !mixing && !ev.drop && n - ev.born >= 10u && (n % 32u == 28u || chance(20))) {
+        ev.start = n + (n % 32u == 28u && (ap_page & 1u) ? 0u : 2u * rnd(2)); ev.land = n + 3u;      /* (every other page: the long one) */
     }
     if (n % 4u == 0u && !ev.drop && !ev_gest && !ev.start && !hand) {
         static const uint8_t F[8] = {FX_SROLL, FX_ECHO, FX_HIGH, FX_LOW, FX_ECHO, FX_SROLL, FX_STUT, FX_TAPE};      /* (never the kick's roll: it sounds as if a finger's had stuck) */
@@ -185,24 +227,24 @@ static void ev_bar(void)                 /* once a bar, from the main loop: what
     if (n % 16u == 0u) {                     /* a new section */
         uint32_t mask = 0, plan;
         if (lv == EV_AUTO && n % 32u == 0u) {    /* the autopilot turns the page: the same style, or its twin */
-            uint32_t st = chance(25) ? style ^ 4u : style;
             uint8_t kept[NT];
-            gen_scene(&s, st);
+            uint32_t st = ap_turn(&s, style);
             for (t = 0; t < NT; t++) { kept[t] = ev.held[t] || (melodic(t) && ev.base.t[t].pat >= LP0); if (kept[t]) s.t[t] = ev.base.t[t]; }
             if (st != style) pj.bpm = (uint8_t)((pj.bpm * 3u + STYLE_BPM[st] + 2u) / 4u);
             ev_theme(&s);
             for (t = 0; t < NT; t++) ev.held[t] = kept[t];
             ev.last = b;
             give(&s, 0x80000000u);
+            style = st;
         }
-        do plan = rnd(8); while (plan == ev.plan);
-        ev.plan = (uint8_t)plan;
+        if (lv == EV_AUTO) { ap_half = (uint8_t)(n % 32u != 0u); plan = ap_layers(); }
+        else { do plan = rnd(8); while (plan == ev.plan); ev.plan = (uint8_t)plan; plan = PLANS[plan]; }
         for (t = 0; t < NT; t++) {
             if (ev.held[t]) continue;
             s.t[t] = ev.base.t[t];           /* home to the theme, then a step away from it */
             vary_trk(&s.t[t], t, style, lv == EV_SOFT ? 1u : 2u + rnd(2));
-            s.t[t].on = (uint8_t)(PLANS[plan] >> t & 1u);
-            if ((t == T_ACID || t == T_STAB || t == T_PERC || t == T_DRONE) && chance(lv == EV_SOFT ? 15 : 45))
+            s.t[t].on = (uint8_t)(plan >> t & 1u);
+            if ((t == T_ACID || t == T_STAB || t == T_PERC || t == T_DRONE) && chance(lv == EV_SOFT ? 15 : lv == EV_AUTO ? n % 32u ? 20 : 0 : 45))      /* (the autopilot changes voices with the page: what comes back has to be known again) */
                 s.t[t].snd = pick(SOUNDS[style & 7u][t]);
             mask |= 1u << t;
         }
@@ -219,7 +261,12 @@ static void ev_bar(void)                 /* once a bar, from the main loop: what
             mask |= 1u << t;
         }
         t = T_CLAP + rnd(NT - T_CLAP);       /* and a layer comes or goes */
-        if (lv != EV_SOFT && !ev.held[t]) { s.t[t].on ^= 1u; mask |= 1u << t; }
+        if (lv == EV_AUTO) {                 /* a page grows in its first half and gives way in its second */
+            uint32_t up = n % 32u < 16u, i;
+            for (i = 0; i < NT - T_CLAP && (ev.held[t] || s.t[t].on == up); i++) t = t + 1u < NT ? t + 1u : (uint32_t)T_CLAP;
+            if (i == NT - T_CLAP) t = NT;
+        }
+        if (lv != EV_SOFT && t < NT && !ev.held[t]) { s.t[t].on ^= 1u; mask |= 1u << t; }
         if (!s.t[T_ACID].on && !s.t[T_STAB].on && !ev.held[T_STAB]) { s.t[T_STAB].on = 1; mask |= 1u << T_STAB; }
         give(&s, mask);
         if (!ev.prog_user && !hand && lv != EV_SOFT)

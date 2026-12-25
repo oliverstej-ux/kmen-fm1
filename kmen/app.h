@@ -6,7 +6,7 @@
 
 #define APP_NAME "KMEN"
 #define KM_VER "1.0"                     /* what the world sees: the first release */
-#define KM_BUILD "1.12"                  /* which of our own builds it is: in the menu, and in the name of the package */
+#define KM_BUILD "1.13"                  /* which of our own builds it is: in the menu, and in the name of the package */
 #define APP_BIG_FONT FONT_B                /* only the panel's own screens (calibration) write in it: the base's large face stays out of the image (7 KB) */
 #define APP_SPLASH                        /* app_splash: a dark screen while it starts, not the base's white one with the name */
 #define APP_BLOCK 256u

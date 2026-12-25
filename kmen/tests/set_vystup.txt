@@ -1,4 +1,4 @@
-# the last step before the converter: the jack's switch says speaker or not, the menu's last line OUTPUT overrules it; kept over a restart
+# the last step before the converter: the jack's switch says speaker or not, the menu's last line but one, OUTPUT, overrules it; kept over a restart
 wait 4200
 jack out
 wait 300
@@ -11,7 +11,7 @@ wait 900
 release HOME
 wait 200
 expect mode 3
-turn SELECT -1
+turn SELECT -2
 wait 100
 turn K1 1
 wait 200

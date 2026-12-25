@@ -546,7 +546,7 @@ static void tfx_part(int32_t y, int32_t h_)
     char v[12];
     cv_begin(240, (uint32_t)h_, T_BG);
     vy = y;
-    track_title(t, 0, t == T_KICK ? "OCT: ANOTHER FOUR. FX: ALL" : moving_knobs() ? "IT MOVES BY ITSELF" : "OCT: MORE KNOBS. FX: ALL", T_ACC);
+    track_title(t, 0, tfx_any(t) && (plat_ms() / 3000u & 1u) ? "TAP SEL: EFFECTS OFF" : t == T_KICK ? "OCT: ANOTHER FOUR. FX: ALL" : moving_knobs() ? "IT MOVES BY ITSELF" : "OCT: MORE KNOBS. FX: ALL", T_ACC);
     for (k = 0; k < 4; k++) {
         int wait_ = t != T_KICK && !own_ && k == 1 && !e;
         v[0] = 0;
@@ -580,7 +580,7 @@ static void draw_tfx(void)
     mwait_ = t != T_KICK && !mv_ && !ui.frow && !e ? 2u : 0u;
     if (LOOK_) { tfx_part(0, 120); tfx_part(120, 120); return; }
     pkey_[0] = pkey_[1] = pkey_[2] = t;
-    pkey(0, (uint32_t)moving_knobs()); pkey(0, (uint32_t)tab_now());
+    pkey(0, (uint32_t)moving_knobs()); pkey(0, (uint32_t)tab_now()); pkey(0, tfx_any(t) ? 1u + (plat_ms() / 3000u & 1u) : 0u);
     pkey(1, (uint32_t)(knob_hot() + 1)); pkey(1, (uint32_t)mv_ * 64u + ui.krow * 8u + ui.frow); pkey(1, e); pkey(1, pj.less[t]);
     for (k = 0; k < 4u; k++) pkey(1, (uint32_t)(int32_t)to_[k]);
     pkey(2, e);
@@ -591,7 +591,7 @@ static void fx_title(uint32_t tab, const char *a, const char *b)      /* the eff
     int32_t x;
     if (msg_on()) { (void)title("", "", "", T_ACC); return; }
     x = tx(4, 0, &FONT_L, "FX", T_ACC) + 6;
-    (void)tx(squares(x, 5, 3, tab) + 4, 3, &FONT_XS, a ? a : tab == 2u ? "DROPS" : tab ? "PADS" : "KNOBS", T_FG);
+    (void)tx(squares(x, 5, 4, tab) + 4, 3, &FONT_XS, a ? a : tab == 3u ? "MORE DROPS" : tab == 2u ? "DROPS" : tab ? "PADS" : "KNOBS", T_FG);
     (void)tx(x, 15, &FONT_XS, b, T_MID);
 }
 /* The effects under the knobs: three rows that keep their places. The one the knobs hold is open, its four as vessels; the others are
@@ -603,9 +603,9 @@ static void fxk_part(int32_t y_, int32_t h_)
     char v[12];
     cv_begin(240, (uint32_t)h_, T_BG);
     vy = y_;
-    fx_title(0, "KNOBS: THE WHOLE SOUND", ui.fxrow == 2u && !opt(FP_TARGET, NMT) ? "KNOB 1: WHAT MOVES" : "OCT: ANOTHER ROW");
+    fx_title(0, "KNOBS: THE WHOLE SOUND", ui.fxrow == 2u && !opt(FP_TARGET, NMT) ? "KNOB 1: WHAT MOVES" : all_fx_any() && (plat_ms() / 3000u & 1u) ? "TAP SEL: EFFECTS OFF" : "OCT: ANOTHER ROW");
     if (!msg_on()) {
-        if (fx_colour()) { txr(236, 3, &FONT_XS, "FX ON", T_AC2); txr(236, 15, &FONT_XS, "HOME 2X: OFF", T_MID); }
+        if (fx_colour()) { txr(236, 3, &FONT_XS, "FX ON", T_AC2); txr(236, 15, &FONT_XS, "TAP SEL: OFF", T_MID); }
         else txr(236, 15, &FONT_XS, "FX: PADS", T_MID);
     }
     for (r = 0; r < 3; r++) {
@@ -653,7 +653,7 @@ static void draw_fxk(void)
     mwait_ = ui.fxrow == 2u && !opt(FP_TARGET, NMT) ? 14u : 0u;
     if (LOOK_) { fxk_part(0, 120); fxk_part(120, 120); return; }
     pkey_[0] = pkey_[1] = pkey_[2] = ui.fxrow;
-    pkey(0, fx_colour() != 0); pkey(0, opt(FP_TARGET, NMT));
+    pkey(0, (fx_colour() != 0) + 2u * (all_fx_any() ? 1u + (plat_ms() / 3000u & 1u) : 0u)); pkey(0, opt(FP_TARGET, NMT));
     for (k = 0; k < NFP; k++) { uint32_t r = k / 4u, q = r < ui.fxrow ? 0u : r == ui.fxrow ? 1u : 2u; pkey(q, (uint32_t)pj.fx[k] * 2u + (k < 8u && handed(32u + k))); }
     pkey(1, (uint32_t)(knob_hot() + 1)); pkey(1, opt(FP_TARGET, NMT) ? (uint32_t)(int32_t)(100.0f * mod_v) : 999u);
     pkey(2, opt(FP_TARGET, NMT));
@@ -680,7 +680,7 @@ static void keyboard(const keys_t *m)
 static const char *const FXB_[11] = {"KICK", "ROLL", "STUT", "LOW", "HIGH", "ECHO", "GRIT", "TAPE", "WAIL", "KILL", "DROP"};
 static void draw_drops(void)              /* .. the third page: what winds the whole set up and lets it fall */
 {
-    static const char *const W[16] = {"DROP", "KICK", "COIL", "DIVE", "SINK", "HALF", "CHOK", "HUSH", "BOOM", "CRSH", "ZAP", "FALL", "HAND", "1BAR", "2BAR", "4BAR"}, *const W2[8] = {"FAKE", "FALL", "GALP", "STAK", "ROLL", "SPIN", "WAIL", "3TIM"}; const uint32_t two = (ui.btn >> B_SEL & 1u) || (drop_st == DR_OFF && gs.on > 8u) ? 8u : 0u;
+    static const char *const W[16] = {"DROP", "KICK", "COIL", "DIVE", "SINK", "HALF", "CHOK", "HUSH", "BOOM", "CRSH", "ZAP", "FALL", "HAND", "1BAR", "2BAR", "4BAR"}, *const W2[8] = {"FAKE", "FALL", "GALP", "STAK", "ROLL", "SPIN", "WAIL", "3TIM"}; const uint32_t two = drops_two() || (drop_st == DR_OFF && gs.on > 8u) ? 8u : 0u;
     uint32_t i, on = drop_st != DR_OFF ? 1u : gs.on;
     float u = drop_st != DR_OFF ? fm_minf(1.0f, (float)drop_steps / (ui.gs_run ? 16.0f * (float)ui.gs_len : 64.0f)) : gs.u;
     int32_t s, w;
@@ -695,8 +695,8 @@ static void draw_drops(void)              /* .. the third page: what winds the w
             const char *n = GSN[(on - 1u) & 15u];
             (void)tx(4, text_w(&FONT_L, n) <= 232 ? 0 : 6, text_w(&FONT_L, n) <= 232 ? &FONT_L : &FONT_B, n, T_ACC);
         } else {
-            fx_title(2, 0, two ? "EIGHT OTHER DROPS" : ui.gs_len ? "TAP 1-8. SEL: 8 MORE" : "HOLD 1-8. SEL: 8 MORE");
-            if (!msg_on()) txr(236, 3, &FONT_XS, af_vox ? "VOICE" : "OCT: PADS", T_MID);
+            fx_title(two ? 3 : 2, 0, ui.gs_len ? "TAP 1-8: IT LANDS BY ITSELF" : "HOLD 1-8, LET GO: IT LANDS");
+            if (!msg_on()) txr(236, 3, &FONT_XS, af_vox ? "VOICE" : two ? "OCT -: DROPS" : "OCT +: 8 MORE", T_MID);
         }
         w = (int32_t)(232.0f * u);
         rc(4, 31, 232, 1, T_LOW);

@@ -86,7 +86,7 @@ Tuning.
 
 Effects and drops.
 
-- **Tap:** effects for the whole mix on the knobs. Twice for 27 effects on the keys, three times for the DROPS page.
+- **Tap:** effects for the whole mix on the knobs. Twice for 27 effects on the keys, three times for DROPS, four times for eight more.
 - **Hold:** the map of effects at any time, even while you play.
 - **Hold SEL and press FX:** the picture fills the screen. Again for the next one.
 
@@ -95,7 +95,7 @@ Effects and drops.
 The second hand of every other control. (In the simulator: L.)
 
 - **Hold:** the screen shows what the keys do on this page.
-- **Tap on a sound page:** the sound as new. Tap again and yours is back.
+- **Tap on a sound page:** the sound as new, effects included. Tap again and yours is back. On the FX knobs it puts out just the effects.
 - **Hold and press white 1 to 8:** straight to that track.
 
 ### ENV
@@ -256,11 +256,11 @@ Turn PRESETS and you are inside the sound of a track. The creature on the screen
 | OCT | The next four knobs. The kick has six sets |
 | SELECT | The sound starts moving in time. At zero it stands still |
 | Hold SEL and turn PRESETS | MUTATE: every bar it turns into something slightly different |
-| Tap SEL | The sound as new, once you have killed it |
+| Tap SEL | The whole sound as new, once you have killed it |
 
 ### Build a drop
 
-Tap FX three times. Eight white keys, eight ways to stretch it, and with SEL eight more. After that the only question is how long you can take it.
+Tap FX three times. Eight white keys, eight ways to stretch it, and one more tap of FX brings eight others. After that the only question is how long you can take it.
 
 | Do | What happens |
 |---|---|
@@ -308,7 +308,7 @@ What you are working on saves itself when you stop. What you really want to keep
 
 ### Let it play
 
-Hold PLAY and KMEN takes over the set. It swaps layers, builds drops and gets the sounds moving.
+Hold PLAY and KMEN takes over the set. It plans ahead: thins out before a drop, comes back full after it, and returns to your groove.
 
 | Do | What happens |
 |---|---|
@@ -355,7 +355,7 @@ From a drum to throat singing, 24 for every track. Three of them play back bits 
 | **Hold SEL and turn PRESETS** | MUTATE: the sound changes bar by bar, smoothly and in key |
 | **Hold REC and turn a knob** | The knob repeats what your hand did, over one, two or four bars |
 | **SAVE on a sound page** | Eight places for your own sounds on every track |
-| **Tap SEL** | The sound as new, tap again and yours is back |
+| **Tap SEL** | The sound as new, its effects included. Tap again and yours is back |
 
 ### Dice
 
@@ -387,7 +387,7 @@ Eight styles, each with its own tempo. Hold ENV and tap a white key.
 
 ### Drops
 
-The quickest is black 11 on the main screen. The rest live on the DROPS page, which is FX three times.
+The quickest is black 11 on the main screen. The rest live on two pages: DROPS is FX three times, MORE DROPS four times. Right before most of them land, everything goes quiet.
 
 | | |
 |---|---|
@@ -399,13 +399,13 @@ The quickest is black 11 on the main screen. The rest live on the DROPS page, wh
 | **HALF** | Half speed |
 | **CHOK** | A phone line cut to pieces |
 | **HUSH** | Silence |
-| **Hold SEL and tap white 1 to 8** | Eight more drops, under the first ones |
+| **MORE DROPS** | The page after DROPS, or OCT +. Eight more on white 1 to 8 |
 | **FAKE** | It lands in silence, and for real two beats later |
-| **FALL (with SEL)** | The ground goes and a tone falls into the hole |
+| **FALL (on MORE DROPS)** | The ground goes, a tone falls into the hole and a heart beats at the bottom |
 | **GALP** | The kick breaks into a gallop |
 | **STAK** | Percussion stays and the others join one by one |
 | **ROLL** | The clap comes closer and closer together |
-| **SPIN** | The record is pulled back |
+| **SPIN** | The record is scratched, then pulled back |
 | **WAIL** | A siren over a thinned set |
 | **3TIM** | All of it goes round in threes |
 | **BOOM, CRSH, ZAP, FALL** | Single hits on white 9 to 12 |
@@ -424,6 +424,7 @@ Knobs for the whole mix, keys for the moment.
 | **REC on the effect keys** | A ghost: play some effects and it repeats them every four bars |
 | **The MOVES row** | What should move, in what shape, how fast and how much |
 | **FX on a track page** | An effect for that one track only |
+| **Tap SEL on the FX knobs** | Those effects off. Tap again and they are back |
 | **HOME twice** | All effects off, the ghost included |
 
 ### Melodies
@@ -471,7 +472,7 @@ Keeps the set going while you dance. It won't touch what is yours.
 | | |
 |---|---|
 | **Hold PLAY** | On and off |
-| **What it does** | Swaps layers, builds drops and, after eight bars, sets one to three sounds moving |
+| **What it does** | Plays pages of 32 bars: your groove, new voices over your kick and bass, a new ground under the melodies, and your groove again. Drops suit the style |
 | **What it doesn't** | Change the tempo, or the sounds, patterns and loops you set yourself |
 | **Hold SAVE** | Once it is off, brings back what played before it |
 
@@ -484,7 +485,7 @@ One being stands on the main screen and dances to what is playing: it stamps to 
 | **Hold SEL and press FX** | The picture fills the screen. Again for the next one |
 | **Twenty seconds of peace** | The page tears open and the tale of a shaman runs behind it. Set the time in the menu, SCREENSAVER |
 | **Hands off for a moment** | The being grows and the tracks sink under it. A touch brings the knobs back |
-| **Hold HOME** | Settings: colours, picture, main screen and screensaver |
+| **Hold HOME** | Settings: colours, picture, main screen, screensaver and, on the last line, CLEAN START |
 | **What is moving** | The screen says it in green at the top. If nothing is there, nothing moves |
 | **One more thing** | Seek and you will find |
 

@@ -99,6 +99,7 @@ static uint8_t lp_was_ok;                 /* the last change was to a loop (loop
 static void mix_end(void);
 static uint8_t dr_ok, page_new;           /* the last change was a drift (drift.h): SAVE held takes that back first */
 static int drift_back(void);
+static uint8_t cl_did;
 static void undo_mark(uint32_t mask)
 {
     uint32_t t, w = undo_w++ % NUNDO;
@@ -366,6 +367,7 @@ static void chain_pass(void)             /* the last beat of eight bars: the nex
     if ((pj.scene + i) % NSCENE != pj.scene) scene_go(pj.scene + i, pj.set_ % NCHN >= 3u);
 }
 
+static const uint8_t FX_REST[NFP] = {50, 0, 0, 0, 50, 50, 50, 60, 0, 0, 60, 80};      /* the effects of the whole as they begin */
 static void project_new(void)
 {
     uint32_t t, k;
@@ -380,10 +382,7 @@ static void project_new(void)
     pj.arp_mode = AR_UP;
     pj.arp_rate = 3;
     pj.arp_oct = 1;
-    for (k = 0; k < NFP; k++) {
-        static const uint8_t D[NFP] = {50, 0, 0, 0, 50, 50, 50, 60, 0, 0, 60, 80};
-        pj.fx[k] = D[k];
-    }
+    for (k = 0; k < NFP; k++) pj.fx[k] = FX_REST[k];
     for (t = 0; t < NT; t++) {           /* the first thing anybody hears */
         static const uint8_t SN[NT] = {1, 0, 0, 0, 1, 8, 5, 1}, PT[NT] = {1, 0, 0, 0, 0, 0, 1, 1};
         pat_load(&cur.t[t], t, PT[t]);
@@ -663,7 +662,7 @@ static void slot_load(uint32_t i)
     plat_unlock(f);
     for (s = 0; s < NSCENE; s++) for (t = 0; t < NT; t++) before_held[s][t] = sc_held[s][t];
     for (t = 0; t < NT; t++) before_ins[t] = ins[t];
-    before_ok = 1;
+    before_ok = 1; cl_did = 0;
     dr_ok = 0;
     before_slot = set.slot;
     undo_n = redo_n = 0;
@@ -677,6 +676,39 @@ static void slot_load(uint32_t i)
     return;
 bad:
     app_say("CANNOT READ IT", "");
+}
+/* CLEAN START, the last line of the settings: everything as on the first day, sounds, grooves, scenes, effects; the settings stay, so do the saved projects.
+ * The work is laid aside as when a slot is loaded: SAVE held, or the knob turned back, and it is there again */
+static uint8_t cl_n, cl_did;             /* how far the knob has been turned; it is done and can be taken back */
+static uint8_t af_;
+static void clean_start(void)
+{
+    uint32_t s, t, f;
+    mix_end();
+    pj.sc[pj.scene] = ev.base;
+    for (t = 0; t < NT; t++) sc_held[pj.scene][t] = ev.held[t];
+    before = pj;
+    before.rsv[1] = (uint8_t)(set.scale + 1u);
+    f = plat_lock();
+    for (t = 0; t < 4u; t++) { before_km[t] = kmod[t]; kmod[t] = 0; ks_was[t] = kshp[t]; kshp[t] = 0; }
+    for (t = 0; t < NHAND; t++) { hd_was[t] = hnd[t]; hnd[t].at = 0; }
+    for (t = 0; t < 64u; t++) { nk_was[t >> 3][t & 7u] = nk[t >> 3][t & 7u]; nk[t >> 3][t & 7u] = 0; }
+    for (t = 0; t < NT * 4u; t++) { eq_was[t / 4u][t & 3u] = eq_[t / 4u][t & 3u]; eq_[t / 4u][t & 3u] = 0; }
+    for (t = 0; t < NT; t++) { before_ins[t] = ins[t]; ins[t] = 0; }
+    project_new();
+    half_end = 0; bare_at = 0xFFFFFFFFu;
+    plat_unlock(f);
+    for (s = 0; s < NSCENE; s++) for (t = 0; t < NT; t++) { before_held[s][t] = sc_held[s][t]; sc_held[s][t] = 0; }
+    before_ok = 1; before_slot = set.slot;
+    dr_ok = lp_was_ok = 0; undo_n = redo_n = 0;
+    km_own = 0; CHAIN = 0; af_ = 0; ui.gs_len = ui.gs_run = 0;
+    fx_rest();
+    theme_play();
+    give_soon(&ev.base, ALL_TRACKS);
+    set.slot = 0;                        /* a quick save must not go over the old work */
+    ui.set_dirty = ui.dirty = 1;
+    cl_did = 1;
+    app_say("CLEAN START", "");
 }
 static void lp_undo(void);
 static void as_is(undo_t *u, uint32_t mask, uint32_t scene)      /* how it stands now, so that one can come back to it */
@@ -750,6 +782,7 @@ static void undo(void)
         for (t = 0; t < 4u; t++) { int8_t h = before_km[t]; before_km[t] = kmod[t]; kmod[t] = h; }
         for (t = 0; t < NT; t++) { uint8_t h = before_ins[t]; before_ins[t] = ins[t]; ins[t] = h; }
         if (pj.rsv[1] >= 1u && pj.rsv[1] <= NSCALE) set.scale = (uint8_t)(pj.rsv[1] - 1u);
+        cl_did = 0;
         set.slot = before_slot;          /* and SAVE, SAVE goes where this work came from */
         before_slot = (uint8_t)slot;
         ui.dirty = ui.set_dirty = 1;
@@ -780,14 +813,14 @@ static void redo(void)                   /* SEL + SAVE: what SAVE held has taken
 }
 
 /* ------------------------------------------------------------------ menu --- */
-enum { MN_THEME, MN_PICT, MN_HOME, MN_IDLE, MN_MOTION, MN_EVOLVE, MN_SCALE, MN_SWING, MN_BRIGHT, MN_GLOW, MN_CLOCK, MN_CLKOUT, MN_CHAIN, MN_FLOW, MN_OUT, NMENU, MN_LOOK };      /* (MN_LOOK: no longer a line of its own, KM_OLD_LOOKS) */
+enum { MN_THEME, MN_PICT, MN_HOME, MN_IDLE, MN_MOTION, MN_EVOLVE, MN_SCALE, MN_SWING, MN_BRIGHT, MN_GLOW, MN_CLOCK, MN_CLKOUT, MN_CHAIN, MN_FLOW, MN_OUT, MN_CLEAN, NMENU, MN_LOOK };      /* (MN_LOOK: no longer a line of its own, KM_OLD_LOOKS) */
 static const char *const MNAME[NMENU] = {"THEME", "PICTURE", "HOME SCREEN", "SCREENSAVER", "MOTION", "EVOLUTION", "SCALE", "SWING",
-                                         "BRIGHTNESS", "KEY LIGHTS", "CLOCK", "CLOCK OUT", "CHAIN", "SCENE FLOWS", "OUTPUT"};
+                                         "BRIGHTNESS", "KEY LIGHTS", "CLOCK", "CLOCK OUT", "CHAIN", "SCENE FLOWS", "OUTPUT", "CLEAN START"};
 static const char *const HOMES[3] = {"TRACKS+KNOBS", "OLD BODY", "BIG PICTURE"};
 static const uint16_t IDLE_S[5] = {0, 20, 60, 120, 300};      /* seconds without a touch until the large picture comes (up to 1.02 already after 10: too soon) */
 static int32_t menu_range(uint32_t m)
 {
-    static const uint8_t N[NMENU] = {NTHEME, NVZ, 3, 5, 3, NEV, NSCALE, 31, 4, 3, 2, 2, NCHN, 3, 3};
+    static const uint8_t N[NMENU] = {NTHEME, NVZ, 3, 5, 3, NEV, NSCALE, 31, 4, 3, 2, 2, NCHN, 3, 3, 5};
     return N[m];
 }
 static int32_t menu_get(uint32_t m)
@@ -795,7 +828,7 @@ static int32_t menu_get(uint32_t m)
     switch (m) {
     case MN_THEME: return set.theme; case MN_PICT: return set.pict; case MN_HOME: return set.home; case MN_IDLE: return set.idle;
     case MN_MOTION: return set.motion; case MN_EVOLVE: return set.evolve; case MN_SCALE: return set.scale; case MN_SWING: return cur.swing;
-    case MN_BRIGHT: return set.bright - 1; case MN_GLOW: return set.glow; case MN_CLOCK: return set.clock; case MN_LOOK: return LOOK_; case MN_CHAIN: return pj.set_ % NCHN; case MN_FLOW: return FLROW[set.rsv[1] % 3u]; case MN_OUT: return (int32_t)out_mode();
+    case MN_BRIGHT: return set.bright - 1; case MN_GLOW: return set.glow; case MN_CLOCK: return set.clock; case MN_LOOK: return LOOK_; case MN_CHAIN: return pj.set_ % NCHN; case MN_FLOW: return FLROW[set.rsv[1] % 3u]; case MN_OUT: return (int32_t)out_mode(); case MN_CLEAN: return cl_n;
     default: return set.clkout;
     }
 }
@@ -803,6 +836,12 @@ static void pict_turn(int32_t d) { set.pict = (uint8_t)viz_turn(set.pict, d); ui
 static void menu_set(uint32_t m, int32_t v)
 {
     int32_t n = menu_range(m);
+    if (m == MN_CLEAN) {                 /* four clicks to the right, so that it is never by chance; to the left: back */
+        if (v > cl_n) { cl_did = 0; if (++cl_n >= 4u) { cl_n = 0; clean_start(); } }
+        else if (cl_n) cl_n--;
+        else if (cl_did) { undo_n = 0; dr_ok = lp_was_ok = 0; undo(); }
+        return;
+    }
     if (m == MN_PICT) { set.pict = (uint8_t)viz_turn(set.pict, v > set.pict ? 1 : -1); ui.set_dirty = 1; return; }      /* in the player's order */
     v = m == MN_THEME || m == MN_PICT || m == MN_SCALE ? (v % n + n) % n : clamp(v, 0, n - 1);
     switch (m) {
@@ -824,11 +863,12 @@ static void menu_text(uint32_t m, char *t)
     case MN_IDLE: if (v) { cat(t, "AFTER "); num(t, IDLE_S[v]); cat(t, " S"); } else cat(t, "OFF"); break;
     case MN_MOTION: cat(t, MO[v]); break; case MN_EVOLVE: cat(t, EVNAME[v]); break; case MN_SCALE: cat(t, SCALES[v].name); break;
     case MN_SWING: num(t, v); cat(t, " %"); break; case MN_BRIGHT: num(t, 25 * (v + 1)); cat(t, " %"); break;
-    case MN_GLOW: cat(t, GL[v]); break; case MN_CLOCK: cat(t, v ? "OWN ONLY" : "AUTO (MIDI IN)"); break; case MN_LOOK: cat(t, v == 0 ? "ANATOMY" : v == 1 ? "CARVED" : "WORLDS"); break; case MN_CHAIN: cat(t, CHNAME[v]); break; case MN_FLOW: cat(t, "OVER "); cat(t, FLNAME[FLROW[v % 3]]); break; case MN_OUT: cat(t, v == OUT_SPK ? "SPEAKER" : v == OUT_LINE ? "HEADPHONES, LINE" : plat_headphones() < 0 ? "AUTO" : out_spk() ? "AUTO: SPEAKER" : "AUTO: PLUGGED IN"); break; default: cat(t, v ? "ON (USB)" : "OFF"); break;
+    case MN_GLOW: cat(t, GL[v]); break; case MN_CLOCK: cat(t, v ? "OWN ONLY" : "AUTO (MIDI IN)"); break; case MN_LOOK: cat(t, v == 0 ? "ANATOMY" : v == 1 ? "CARVED" : "WORLDS"); break; case MN_CHAIN: cat(t, CHNAME[v]); break; case MN_CLEAN: if (cl_n) { cat(t, "KEEP TURNING "); num(t, 4 - cl_n); } else cat(t, cl_did ? "DONE. LEFT: BACK" : "TURN RIGHT"); break; case MN_FLOW: cat(t, "OVER "); cat(t, FLNAME[FLROW[v % 3]]); break; case MN_OUT: cat(t, v == OUT_SPK ? "SPEAKER" : v == OUT_LINE ? "HEADPHONES, LINE" : plat_headphones() < 0 ? "AUTO" : out_spk() ? "AUTO: SPEAKER" : "AUTO: PLUGGED IN"); break; default: cat(t, v ? "ON (USB)" : "OFF"); break;
     }
 }
 static void menu_move(int32_t d)
 {
+    cl_n = 0;
     ui.menu = (uint8_t)((ui.menu + NMENU * 8 + d) % NMENU);
     if (ui.menu < ui.menu_top) ui.menu_top = ui.menu;
     if (ui.menu > ui.menu_top + 7u) ui.menu_top = (uint8_t)(ui.menu - 7u);
@@ -1079,6 +1119,7 @@ static void mel_black(uint32_t b)
 
 static int drops_on(void);
 static int pads_on(void) { return ui.mode == M_FXP || (ui.btn >> B_FX & 1u); }
+static uint32_t drops_two(void) { return (ui.btn >> B_SEL & 1u) || (ui.mode == M_FXP ? ui.bank : ui.hbank) == 2u ? 8u : 0u; }      /* the second eight: a page of their own (up to 1.12 only under SEL, and nobody found them) */
 static int drops_on(void) { return ui.mode == M_FXP ? ui.bank : (ui.btn >> B_FX & 1u) && ui.hbank; }      /* the pads show the drops */
 static int32_t pad_of(uint32_t key)      /* the effect a key holds on the pads */
 {
@@ -1236,7 +1277,7 @@ static void key_down(uint32_t key)
         if (i >= 12u) { ui.gs_len = L[i - 12u]; app_say("LANDS", N[i - 12u]); }
         else if (i >= 8u) os_req |= (uint8_t)(1u << (i - 8u));
         else if (!playing) app_say("PRESS PLAY FIRST", "");
-        else if (ui.gs_run) ui.gs_run = 0; else ui.gs_b = (uint8_t)(ui.btn >> B_SEL & 1u ? 8u : 0u);      /* (SEL held: the second eight) it runs by itself: any of the eight lets it go now */
+        else if (ui.gs_run) ui.gs_run = 0; else ui.gs_b = (uint8_t)drops_two();      /* (SEL held: the second eight) it runs by itself: any of the eight lets it go now */
         if (i < 8u && ui.btn >> B_SEL & 1u) ui.sel_used = 1;
         if (i < 8u && playing && ui.gs_len && !ui.gs_was) { ui.gs_run = (uint8_t)(i + 1u + ui.gs_b); ui.gs_seen = gs_done; ui.gs_land = bar_live + ui.gs_len + (step_no >= 8u); }
         return;
@@ -1698,12 +1739,68 @@ static void keep_it(void)
 }
 /* SEL tapped on a sound's page: its knobs as it was made; tapped again: as the player had them. The kick's TUNE is the key of
  * everything, so that stays */
+typedef struct { uint8_t any, ins, less, kfx[4], kfx2[3]; int8_t bend; } tfx_t;      /* a track's effects, laid aside (up to 1.12 AS NEW left them on, and the kick never came back) */
+static tfx_t tf_was[NT];
+static int tfx_any(uint32_t t)
+{
+    uint32_t k, n = ins[t] || pj.less[t];
+    if (t == T_KICK) { for (k = 0; k < 4u; k++) n |= pj.kfx[k]; for (k = 0; k < 3u; k++) n |= pj.kfx2[k]; n |= pj.bend != 0; }
+    return n != 0;
+}
+static void tfx_set(uint32_t t, const tfx_t *q)
+{
+    uint32_t k, f = plat_lock();
+    ins[t] = q->ins; pj.less[t] = q->less;
+    if (t == T_KICK) { for (k = 0; k < 4u; k++) pj.kfx[k] = q->kfx[k]; for (k = 0; k < 3u; k++) pj.kfx2[k] = q->kfx2[k]; pj.bend = q->bend; }
+    plat_unlock(f);
+}
+static void tfx_off(uint32_t t)
+{
+    static const tfx_t none;
+    uint32_t k;
+    tfx_t *q = &tf_was[t];
+    q->any = 1; q->ins = ins[t]; q->less = pj.less[t]; q->bend = pj.bend;
+    for (k = 0; k < 4u; k++) q->kfx[k] = pj.kfx[k];
+    for (k = 0; k < 3u; k++) q->kfx2[k] = pj.kfx2[k];
+    tfx_set(t, &none);
+}
+/* SEL tapped on a page of effects: these effects are off; tapped again: as they were. The same sign as on the sound's page */
+static void fx_as_new(void)
+{
+    uint32_t t = ui.sel;
+    if (tfx_any(t)) { tfx_off(t); app_say("EFFECTS OFF", ""); }
+    else if (tf_was[t].any) { tfx_set(t, &tf_was[t]); tf_was[t].any = 0; app_say("YOURS AGAIN", ""); }
+    else { app_say("NO EFFECT ON IT", ""); return; }
+    ui.dirty = 1;
+    if (!playing || !cur.t[t].on) live(t, 0);
+}
+static int all_fx_any(void) { uint32_t k; if (fx_colour()) return 1; for (k = 0; k < NFP; k++) if (pj.fx[k] != FX_REST[k]) return 1; return 0; }
+static void all_fx_new(void)             /* .. and those of the whole */
+{
+    static uint8_t fx_[NFP], trip_, have;
+    static uint32_t latch_;
+    uint32_t k;
+    if (all_fx_any()) {
+        for (k = 0; k < NFP; k++) fx_[k] = pj.fx[k];
+        trip_ = pj.trip; latch_ = ui.latch; have = 1;
+        hands_rest(8); hands_rest(9);
+        fx_rest();
+        for (k = 0; k < NFP; k++) pj.fx[k] = FX_REST[k];
+        app_say("EFFECTS OFF", "");
+    } else if (have) {
+        for (k = 0; k < NFP; k++) pj.fx[k] = fx_[k];
+        pj.trip = trip_; ui.latch = latch_; have = 0;
+        hands_again(8); hands_again(9);
+        app_say("YOURS AGAIN", "");
+    } else { app_say("NO EFFECT ON", ""); return; }
+    ui.dirty = 1;
+}
 static void as_new(void)
 {
     static uint8_t kb_[NT][4], gl_[NT], mu_[NT], li_[NT];
     static int8_t mv_[NT][4];
     static uint8_t have;
-    uint32_t t = ui.sel, k, n = t == T_KICK ? 3u : 4u, touched_ = pj.gl[t] != 0 || pj.mut[t] != 0 || *life_(t) != 0 || hands_of(t);
+    uint32_t t = ui.sel, k, n = t == T_KICK ? 3u : 4u, touched_ = pj.gl[t] != 0 || pj.mut[t] != 0 || *life_(t) != 0 || hands_of(t) || tfx_any(t);
     static int8_t eq0[NT][4], ks0[4], nk0[NT][8];
     for (k = 0; k < n; k++) touched_ |= pj.kb[t][k] != 50u;
     for (k = 0; k < 4u; k++) touched_ |= eq_[t][k] != 0 || (t == T_KICK && kshp[k] != 0);
@@ -1719,6 +1816,8 @@ static void as_new(void)
         for (k = 0; k < 4u; k++) { eq0[t][k] = eq_[t][k]; eq_[t][k] = 0; if (t == T_KICK) { ks0[k] = kshp[k]; kshp[k] = 0; } }
         for (k = 0; k < 8u; k++) { nk0[t][k] = nk[t][k]; nk[t][k] = 0; }
         hands_rest(t);
+        tf_was[t].any = 0;
+        if (tfx_any(t)) tfx_off(t);
         app_say("AS NEW", "");
     } else if (have >> t & 1u) {
         for (k = 0; k < n; k++) pj.kb[t][k] = kb_[t][k];
@@ -1727,6 +1826,7 @@ static void as_new(void)
         for (k = 0; k < 4u; k++) { eq_[t][k] = eq0[t][k]; if (t == T_KICK) kshp[k] = ks0[k]; }
         for (k = 0; k < 8u; k++) nk[t][k] = nk0[t][k];
         hands_again(t);
+        if (tf_was[t].any) { tfx_set(t, &tf_was[t]); tf_was[t].any = 0; }
         app_say("YOURS AGAIN", "");
     } else { app_say("IT IS AS NEW", ""); return; }
     if (t == T_KICK) km_own = 1;
@@ -1816,7 +1916,7 @@ static void button_down(uint32_t b)
     case B_OCTDN: case B_OCTUP: {
         int32_t d = b == B_OCTUP ? 1 : -1;
         if (pads_on() && !(ui.btn >> B_SEL & 1u)) {      /* the pads: over to the drops, and back */
-            if (ui.mode == M_FXP) ui.bank ^= 1u; else ui.hbank ^= 1u;
+            { uint8_t *q = ui.mode == M_FXP ? &ui.bank : &ui.hbank; *q = (uint8_t)((*q + 3 + d) % 3); }
             ui.fx_used = 1; page_new = 2;
         } else if (kick_more() && (ui.sel_used || plat_ms() - ui.down_t[B_SEL] < 600u)) {      /* the kick's other four */
             ui.krow = krow_by(d); ui.sel_used = 1; ui.knob_t = 0;
@@ -1907,7 +2007,7 @@ static void button_hold(uint32_t b)      /* held long enough: the second meaning
     else if (b == B_SEQ) ui.seq_used = 1;
     else if (b == B_PLAY) {
         static uint8_t was_;             /* off again: as it was before */
-        if (set.evolve == EV_AUTO) set.evolve = was_; else { was_ = set.evolve; set.evolve = EV_AUTO; undo_mark(ALL8); }
+        if (set.evolve == EV_AUTO) set.evolve = was_; else { was_ = set.evolve; set.evolve = EV_AUTO; undo_mark(ALL8); rs ^= plat_ms() * 2654435761u; if (!rs) rs = 1; }      /* (its dice are thrown anew: up to 1.12 it played the same set after each start) */
         ui.set_dirty = 1;
         app_say("AUTOPILOT", set.evolve == EV_AUTO ? "ON" : "OFF");
     }
@@ -1955,6 +2055,7 @@ static void button_up(uint32_t b)
         app_say(ui.lp_snd ? "KNOBS: SOUND" : "KNOBS: MELODY", "");
     }
     if (b == B_SEL && !ui.sel_used && ui.mode == M_CARD && plat_ms() - ui.down_t[b] < HOLD_MS) as_new();
+    if (b == B_SEL && !ui.sel_used && !done && !(ui.btn >> B_FX & 1u) && plat_ms() - ui.down_t[b] < HOLD_MS) { if (ui.mode == M_TFX) fx_as_new(); else if (ui.mode == M_FXK) all_fx_new(); }
     if (b == B_FX && !ui.fx_used && !done && !(ui.btn >> B_SEL & 1u) && ui.mode != M_TFX && tab_now() >= 0) {      /* on a page of a track: first the track's own effects, then those of the whole */
         ui.rec = arp_rec = 0;
         mode_to(M_TFX);
@@ -1964,7 +2065,7 @@ static void button_up(uint32_t b)
             if (!ui.full) ui.full = 1;
             else pict_turn(1);
         } else {
-            if (ui.mode == M_FXP && !ui.bank) { ui.bank = 1; page_new = 2; }      /* the knobs, the pads, the drops */
+            if (ui.mode == M_FXP && ui.bank < 2u) { ui.bank++; page_new = 2; }      /* the knobs, the pads, the drops */
             else mode_to(ui.mode == M_FXK ? M_FXP : ui.mode == M_FXP ? M_LIVE : M_FXK);
         }
     }
@@ -2422,7 +2523,7 @@ static void input(void)
         if (ins[ui.sel]) lk |= 1u << WK[7u + ins[ui.sel]];
     } else if (drops_on()) {
         for (k = 0; k < NKEYS; k++) { int32_t e = pad_of(k); dk |= 1u << k; if (e < 9) lk |= (uint32_t)(af_ == e) << k; else if (e == 9) lk |= (uint32_t)(af_vox || vox_on()) << k; else if (e == 10) lk |= (fx_now() >> e & 1u) << k; }
-        for (k = 0; k < 8u; k++) { uint32_t q_ = k + 1u + (ui.btn >> B_SEL & 1u ? 8u : 0u); mk |= 1u << WK[k]; lk |= (uint32_t)((gs_want == q_ || (q_ > 1u && gs.on == q_) || (q_ == 1u && drop_st != DR_OFF))) << WK[k]; }
+        for (k = 0; k < 8u; k++) { uint32_t q_ = k + 1u + drops_two(); mk |= 1u << WK[k]; lk |= (uint32_t)((gs_want == q_ || (q_ > 1u && gs.on == q_) || (q_ == 1u && drop_st != DR_OFF))) << WK[k]; }
         for (k = 0; k < 4u; k++) lk |= (uint32_t)(ui.gs_len == (k == 3u ? 4u : k)) << WK[12u + k];
     } else if (pads_on()) {
         for (k = 0; k < NKEYS; k++) { lk |= (fx >> pad_of(k) & 1u) << k; mk |= (fx_now() >> pad_of(k) & 1u) << k; dk |= 1u << k; }

@@ -650,12 +650,22 @@ static int after_is(uint32_t t, uint32_t s, uint32_t *v)      /* 0: this track i
     if (bare_at != 0xFFFFFFFFu) { uint32_t b = bar_no - bare_at; if (b >= 12u) bare_at = 0xFFFFFFFFu; else if (b < BACK[t]) return 0; }
     return 1;
 }
+/* THE BREATH (1.13): just before it lands nothing is struck, only what still rings: two steps, a whole beat after four bars; let go by hand, from there to the beat.
+ * AFTERWARDS a long one is answered: four bars later a second, softer crash closes the phrase */
+static uint32_t gs_echo_bar; static uint8_t gs_echo;
+static int gs_air(uint32_t s)
+{
+    if (!gs.on || gs.on == GS_HALF || (gs.on == GS_FAKE && !gs.late)) return 0;
+    return gs.land || (gs.on != GS_FAKE && gs_bars && s >= (gs_bars >= 4u ? 12u : 14u) && gs.steps + (float)(16u - s) > 16.0f * (float)gs_bars - 10.0f);
+}
 static void gs_begin(void)               /* once a block */
 {
     uint32_t w = gs_want;
     if (!playing || drop_st != DR_OFF) { gs.on = gs.land = gs.late = 0; gs_fx = 0; kick_up = 0.0f; gs.was = (uint8_t)w; return; }
     if (w > GS_DROP && w < NGS && w != gs.was) { gs.on = (uint8_t)w; gs.land = 0; gs.steps = gs.u = 0.0f; gs.late = 0; kick_up = 0.0f; if (w == GS_FALL) os_hit(OS_FALL, 1.0f); }
-    gs_fx = gs.on == GS_SPIN ? 1u << FX_TAPE2 : gs.on == GS_SIREN ? 1u << FX_SIREN | 1u << FX_HIGH : gs.on == GS_TRIPLE ? 1u << FX_STTR | (gs.u > 0.6f ? 1u << FX_HIGH : 0u) : 0u;
+    gs_fx = gs.on == GS_SPIN ? gs.u < 0.4f ? (uint32_t)gs.steps & 2u ? 1u << FX_REV : 0u : 1u << FX_TAPE2      /* a scratch there and back, then the pull */
+        : gs.on == GS_SIREN ? 1u << FX_SIREN | 1u << FX_HIGH | (gs.u > 0.8f ? 1u << FX_GT16 : 0u)
+        : gs.on == GS_TRIPLE ? (gs.u > 0.8f ? 1u << FX_ST32 : 1u << FX_STTR) | (gs.u > 0.6f ? 1u << FX_HIGH : 0u) : 0u;
     if (!w && gs.on) gs.land = 1;
     gs.was = (uint8_t)w;
 }
@@ -665,6 +675,7 @@ static int gs_step(uint32_t s)           /* on a step, before anything sounds: 1
     if (k == GS_FAKE && gs.late) { if (++gs.late < 9u) return 0; gs.land = 1; }      /* the two beats in which they look at one another */
     else if (!k || !(gs.land ? !(s & 3u) : gs_bars && !s && gs.steps > 16.0f * (float)gs_bars - 10.0f)) return 0;
     else if (k == GS_FAKE) { gs.late = 1; gs.land = 0; os_hit(OS_ZAP, 0.6f); return 0; }
+    if (gs.steps > 28.0f) { gs_echo = 1; gs_echo_bar = bar_no + 4u; }
     gs.on = gs.land = gs.late = 0; gs_fx = 0; kick_up = 0.0f;
     land_now();
     gs_done++;
@@ -673,7 +684,7 @@ static int gs_step(uint32_t s)           /* on a step, before anything sounds: 1
     if (k != GS_HALF) os_hit(OS_BOOM, 0.6f + 0.4f * gs.u);
     return 1;
 }
-static uint32_t gs_mute(void) { return gs.on == GS_CLIMB ? 1u << T_KICK | 1u << T_BASS | 1u << T_CLAP : gs.on == GS_SINK ? 1u << T_KICK | 1u << T_BASS : GS_QUIET ? 0xFFu : gs.on == GS_FAKE || gs.on == GS_GALLOP || gs.on == GS_SIREN ? 1u << T_KICK | 1u << T_BASS
+static uint32_t gs_mute(void) { return gs_air(step_no) ? 0xFFu : gs.on == GS_CLIMB ? 1u << T_KICK | 1u << T_BASS | 1u << T_CLAP : gs.on == GS_SINK ? 1u << T_KICK | 1u << T_BASS : GS_QUIET ? 0xFFu : gs.on == GS_FAKE || gs.on == GS_GALLOP || gs.on == GS_SIREN ? 1u << T_KICK | 1u << T_BASS
     : gs.on == GS_ROLL ? 1u << T_CLAP | 1u << T_BASS : gs.on == GS_STACK ? 1u << T_KICK | 1u << T_BASS | (gs.u < 0.2f ? 1u << T_HAT : 0u) | (gs.u < 0.4f ? 1u << T_CLAP : 0u) | (gs.u < 0.6f ? 1u << T_ACID | 1u << T_STAB : 0u) | (gs.u < 0.8f ? 1u << T_DRONE : 0u) : 0u; }
 /* TRIP: one hand on everything that is not the kick. The lines breathe in threes against the four, throw longer and longer
  * echoes, the tape under them bends, and from the middle on they hear voices: phantom notes an octave up, always in the same places, so that it stays a loop */
@@ -698,7 +709,11 @@ static void step_tick(void)              /* every half step */
     }
     else if (!half && pend_soon && (s & 3u) == 0)
         take_pending(s, pend_soon);
-    if (!half) { gh_step(s); land_ = (uint32_t)gs_step(s); if (os_drop) { os_drop = 0; os_hit(OS_BOOM, 1.0f); } }
+    if (!half) { gh_step(s); land_ = (uint32_t)gs_step(s); if (os_drop) { os_drop = 0; os_hit(OS_BOOM, 1.0f); }
+        if (gs_echo && (bar_no > gs_echo_bar || !bar_no)) gs_echo = 0;
+        else if (gs_echo && !s && bar_no == gs_echo_bar) { gs_echo = 0; if (!gs.on && drop_st == DR_OFF) os_hit(OS_CRASH, 0.45f); }
+        if (gs.on == GS_FALL && !gs_air(s) && gs.u > 0.3f && ((s & (gs.u > 0.7f ? 7u : 15u)) == 0u || (s & (gs.u > 0.7f ? 7u : 15u)) == 3u)) os_hit(OS_BOOM, (s & 7u) ? 0.22f : 0.38f);      /* a heart at the bottom of the hole, and it beats faster */
+        if (gs.on == GS_FAKE && gs.late == 5u) os_hit(OS_BOOM, 0.3f); }      /* half way through the silence: was that it? */
     quiet_ = gs_mute();
     f = fx_now();
     building = drop_st != DR_OFF;
@@ -789,18 +804,22 @@ static void step_tick(void)              /* every half step */
             drop_steps++;
         }
     }
-    if (gs.on == GS_CLIMB) {
+    const int air_ = gs_air(s);
+    if (gs.on == GS_CLIMB && !air_) {
         uint32_t h = gs.u < 0.25f ? 8u : gs.u < 0.5f ? 4u : gs.u < 0.8f ? 2u : 1u;
         kick_up = 14.0f * gs.u;
         if ((s * 2u + half) % h == 0u) { trk_hit(T_KICK, h <= 2u ? 1u : 2u, 0); kick_fit((float)h * 0.5f * step_frames()); }
     }
-    if (gs.on == GS_GALLOP) {            /* da-dum, da-dum: and from two thirds on without a gap */
+    if (gs.on == GS_GALLOP && !air_) {            /* da-dum, da-dum: and from two thirds on without a gap */
         uint32_t h = (s * 2u + half) & 7u;
         kick_up = 9.0f * gs.u;
         if (!(h & 3u) || (h & 3u) == 3u || (gs.u > 0.66f && !half)) { trk_hit(T_KICK, h & 3u ? 1u : 2u, 0); kick_fit(step_frames()); }
+        if (gs.u > 0.5f && h == 4u) trk_hit(T_CLAP, 1u, (int32_t)(6.0f * gs.u));      /* (half way: a hand claps with it) */
     }
-    if (gs.on == GS_ROLL || (gs.on == GS_FAKE && !gs.late)) {
-        uint32_t h = gs.u < 0.35f ? 8u : gs.u < 0.6f ? 4u : gs.u < 0.85f ? 2u : 1u;
+    if (gs.on == GS_SIREN && !air_ && gs.u > 0.4f && (s * 2u + half) % (gs.u > 0.75f ? 4u : 8u) == 0u) trk_hit(T_CLAP, 1u, (int32_t)(9.0f * gs.u));
+    if (gs.on == GS_STACK && !air_ && gs.u > 0.8f && !half && (s & 1u)) trk_hit(T_CLAP, 1u, (int32_t)s / 2);      /* all are there: they stamp */
+    if ((gs.on == GS_ROLL && !air_) || (gs.on == GS_FAKE && !gs.late)) {
+        uint32_t h = gs.u < 0.3f ? 8u : gs.u < 0.5f ? 4u : gs.on == GS_ROLL && gs.u < 0.7f ? 3u : gs.u < 0.85f ? 2u : 1u;      /* (ROLL: a while in threes against the beat) */
         if ((s * 2u + half) % h == 0u) trk_hit(T_CLAP, h < 4u ? 1u : 2u, (int32_t)(9.0f * gs.u));
     }
     if (f >> FX_KROLL & 1u)

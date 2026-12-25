@@ -96,6 +96,8 @@ wait 60
 expect bank 1
 tap FX
 wait 60
+tap FX
+wait 60
 expect mode 0
 # over another page, FX held
 press FX

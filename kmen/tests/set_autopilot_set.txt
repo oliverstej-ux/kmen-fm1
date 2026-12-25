@@ -1,0 +1,24 @@
+# the AUTOPILOT plans: every page ends in a drop, the second page keeps the first one's kick and bass, the fourth is the first again
+wait 4200
+tap PLAY
+wait 1000
+press PLAY
+wait 600
+release PLAY
+wait 20000
+expect snd0 1
+expect snd1 0
+wait 29000
+expect landed >0
+wait 2000
+expect snd0 1
+expect snd1 0
+wait 50000
+expect landed >1
+wait 50000
+expect landed >2
+wait 8000
+expect snd0 1
+expect snd1 0
+expect snd5 8
+expect playing 1
