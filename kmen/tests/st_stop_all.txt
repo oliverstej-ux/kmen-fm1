@@ -1,0 +1,14 @@
+wait 600
+master 4096
+tap PLAY
+wait 100
+tapkey w5
+tapkey w7
+wait 4000
+tap PLAY
+wait 4000
+peakreset
+wav stop_all.wav
+wait 1500
+wavstop
+expect peak_db_max -60

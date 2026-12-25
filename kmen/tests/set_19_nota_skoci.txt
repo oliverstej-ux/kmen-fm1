@@ -1,0 +1,20 @@
+# a recorded high note, corrected by one with K4: jumps (range -7..14, REC writes up to 29 and more)
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+tapkey b5
+tap REC
+tapkey w15
+tap REC
+wait 50
+expect note0 15
+key w0 down
+wait 50
+turn K4 1
+wait 50
+key w0 up
+wait 50
+expect note0 16

@@ -1,0 +1,500 @@
+# LIFE up and down again on every track, a few sounds each: after the next blows nothing of it is left in any lane
+wait 4200
+tap PLAY
+wait 300
+press SEL
+wait 40
+tapkey w0
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf0.0 0
+expect lf0.1 0
+expect lf0.2 0
+expect lf0.3 0
+expect lf0.4 0
+expect lf0.5 0
+expect lf0.6 0
+expect lf0.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf0.0 0
+expect lf0.1 0
+expect lf0.2 0
+expect lf0.3 0
+expect lf0.4 0
+expect lf0.5 0
+expect lf0.6 0
+expect lf0.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf0.0 0
+expect lf0.1 0
+expect lf0.2 0
+expect lf0.3 0
+expect lf0.4 0
+expect lf0.5 0
+expect lf0.6 0
+expect lf0.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf0.0 0
+expect lf0.1 0
+expect lf0.2 0
+expect lf0.3 0
+expect lf0.4 0
+expect lf0.5 0
+expect lf0.6 0
+expect lf0.7 0
+press SEL
+wait 40
+tapkey w1
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf1.0 0
+expect lf1.1 0
+expect lf1.2 0
+expect lf1.3 0
+expect lf1.4 0
+expect lf1.5 0
+expect lf1.6 0
+expect lf1.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf1.0 0
+expect lf1.1 0
+expect lf1.2 0
+expect lf1.3 0
+expect lf1.4 0
+expect lf1.5 0
+expect lf1.6 0
+expect lf1.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf1.0 0
+expect lf1.1 0
+expect lf1.2 0
+expect lf1.3 0
+expect lf1.4 0
+expect lf1.5 0
+expect lf1.6 0
+expect lf1.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf1.0 0
+expect lf1.1 0
+expect lf1.2 0
+expect lf1.3 0
+expect lf1.4 0
+expect lf1.5 0
+expect lf1.6 0
+expect lf1.7 0
+press SEL
+wait 40
+tapkey w2
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf2.0 0
+expect lf2.1 0
+expect lf2.2 0
+expect lf2.3 0
+expect lf2.4 0
+expect lf2.5 0
+expect lf2.6 0
+expect lf2.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf2.0 0
+expect lf2.1 0
+expect lf2.2 0
+expect lf2.3 0
+expect lf2.4 0
+expect lf2.5 0
+expect lf2.6 0
+expect lf2.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf2.0 0
+expect lf2.1 0
+expect lf2.2 0
+expect lf2.3 0
+expect lf2.4 0
+expect lf2.5 0
+expect lf2.6 0
+expect lf2.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf2.0 0
+expect lf2.1 0
+expect lf2.2 0
+expect lf2.3 0
+expect lf2.4 0
+expect lf2.5 0
+expect lf2.6 0
+expect lf2.7 0
+press SEL
+wait 40
+tapkey w3
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf3.0 0
+expect lf3.1 0
+expect lf3.2 0
+expect lf3.3 0
+expect lf3.4 0
+expect lf3.5 0
+expect lf3.6 0
+expect lf3.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf3.0 0
+expect lf3.1 0
+expect lf3.2 0
+expect lf3.3 0
+expect lf3.4 0
+expect lf3.5 0
+expect lf3.6 0
+expect lf3.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf3.0 0
+expect lf3.1 0
+expect lf3.2 0
+expect lf3.3 0
+expect lf3.4 0
+expect lf3.5 0
+expect lf3.6 0
+expect lf3.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf3.0 0
+expect lf3.1 0
+expect lf3.2 0
+expect lf3.3 0
+expect lf3.4 0
+expect lf3.5 0
+expect lf3.6 0
+expect lf3.7 0
+press SEL
+wait 40
+tapkey w4
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf4.0 0
+expect lf4.1 0
+expect lf4.2 0
+expect lf4.3 0
+expect lf4.4 0
+expect lf4.5 0
+expect lf4.6 0
+expect lf4.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf4.0 0
+expect lf4.1 0
+expect lf4.2 0
+expect lf4.3 0
+expect lf4.4 0
+expect lf4.5 0
+expect lf4.6 0
+expect lf4.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf4.0 0
+expect lf4.1 0
+expect lf4.2 0
+expect lf4.3 0
+expect lf4.4 0
+expect lf4.5 0
+expect lf4.6 0
+expect lf4.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf4.0 0
+expect lf4.1 0
+expect lf4.2 0
+expect lf4.3 0
+expect lf4.4 0
+expect lf4.5 0
+expect lf4.6 0
+expect lf4.7 0
+press SEL
+wait 40
+tapkey w5
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf5.0 0
+expect lf5.1 0
+expect lf5.2 0
+expect lf5.3 0
+expect lf5.4 0
+expect lf5.5 0
+expect lf5.6 0
+expect lf5.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf5.0 0
+expect lf5.1 0
+expect lf5.2 0
+expect lf5.3 0
+expect lf5.4 0
+expect lf5.5 0
+expect lf5.6 0
+expect lf5.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf5.0 0
+expect lf5.1 0
+expect lf5.2 0
+expect lf5.3 0
+expect lf5.4 0
+expect lf5.5 0
+expect lf5.6 0
+expect lf5.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf5.0 0
+expect lf5.1 0
+expect lf5.2 0
+expect lf5.3 0
+expect lf5.4 0
+expect lf5.5 0
+expect lf5.6 0
+expect lf5.7 0
+press SEL
+wait 40
+tapkey w6
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf6.0 0
+expect lf6.1 0
+expect lf6.2 0
+expect lf6.3 0
+expect lf6.4 0
+expect lf6.5 0
+expect lf6.6 0
+expect lf6.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf6.0 0
+expect lf6.1 0
+expect lf6.2 0
+expect lf6.3 0
+expect lf6.4 0
+expect lf6.5 0
+expect lf6.6 0
+expect lf6.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf6.0 0
+expect lf6.1 0
+expect lf6.2 0
+expect lf6.3 0
+expect lf6.4 0
+expect lf6.5 0
+expect lf6.6 0
+expect lf6.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf6.0 0
+expect lf6.1 0
+expect lf6.2 0
+expect lf6.3 0
+expect lf6.4 0
+expect lf6.5 0
+expect lf6.6 0
+expect lf6.7 0
+press SEL
+wait 40
+tapkey w7
+wait 40
+release SEL
+wait 60
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf7.0 0
+expect lf7.1 0
+expect lf7.2 0
+expect lf7.3 0
+expect lf7.4 0
+expect lf7.5 0
+expect lf7.6 0
+expect lf7.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf7.0 0
+expect lf7.1 0
+expect lf7.2 0
+expect lf7.3 0
+expect lf7.4 0
+expect lf7.5 0
+expect lf7.6 0
+expect lf7.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf7.0 0
+expect lf7.1 0
+expect lf7.2 0
+expect lf7.3 0
+expect lf7.4 0
+expect lf7.5 0
+expect lf7.6 0
+expect lf7.7 0
+turn PRESET 1
+wait 40
+turn SELECT 25
+wait 1900
+turn SELECT -30
+wait 3300
+expect lf7.0 0
+expect lf7.1 0
+expect lf7.2 0
+expect lf7.3 0
+expect lf7.4 0
+expect lf7.5 0
+expect lf7.6 0
+expect lf7.7 0

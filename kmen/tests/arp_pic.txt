@@ -1,0 +1,41 @@
+# the ARP page shows how the notes fall together (pictures only)
+wait 1200
+tap ARP
+wait 1500
+shot ghost.png
+key w0 down
+key w2 down
+key w4 down
+wait 700
+shot up.png
+turn K3 1
+wait 700
+shot up2.png
+turn K1 2
+wait 1500
+shot bounce2.png
+turn K1 1
+wait 1500
+shot random2.png
+turn K1 1
+wait 1500
+shot roll2.png
+turn K1 1
+wait 1500
+shot hypno2.png
+turn K1 -6
+wait 1500
+shot keys.png
+key w0 up
+key w2 up
+key w4 up
+turn K1 1
+turn K3 2
+wait 1500
+shot ghost3.png
+key w1 down
+key w5 down
+key w8 down
+key w12 down
+wait 1300
+shot long.png

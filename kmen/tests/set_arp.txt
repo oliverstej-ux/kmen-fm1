@@ -1,0 +1,102 @@
+# ARP on the first try: one tap, one key, and it plays; three pages behind the button, one rule each, and nothing that sounds changes by leafing
+wait 600
+expect mode 0
+tap ARP
+wait 60
+expect mode 2
+expect onkeys 0
+expect arpmode 1
+expect sel 6
+# one key is enough: its third and fifth come with it, two octaves
+key w0 down
+wait 1700
+expect sung0 >-99
+expect sung4 >-99
+expect sung8 >-99
+expect arpkeys 1
+# two keys are two keys
+key w4 down
+wait 60
+expect arpkeys 17
+key w0 up
+key w4 up
+wait 60
+expect arpkeys 0
+# KNOB 1 only walks through arpeggios
+turn K1 -9
+wait 60
+expect arpmode 1
+turn K1 20
+wait 60
+expect arpmode 6
+turn K1 -4
+wait 60
+expect arpmode 2
+# left on with SEL: it goes on over the melody's page and the page of the keys
+key w2 down
+wait 40
+tap SEL
+key w2 up
+wait 60
+expect arpkeys 4
+tap ARP
+wait 60
+expect mode 8
+expect arpkeys 4
+tap ARP
+wait 60
+expect mode 2
+expect onkeys 1
+expect arpmode 2
+expect arpkeys 4
+# a key struck by hand takes over
+key w5 down
+wait 60
+expect arpmode 0
+expect arpkeys 32
+expect handdeg 5
+key w5 up
+wait 60
+expect arpkeys 0
+# KNOB 1 here: alone, answered, a duet
+turn K1 1
+wait 60
+expect arpmode 7
+turn K1 5
+wait 60
+expect arpmode 8
+# home, and each page still knows its own
+tap ARP
+wait 60
+expect mode 0
+tap ARP
+wait 60
+expect mode 2
+expect onkeys 0
+expect arpmode 2
+tap ARP
+tap ARP
+wait 60
+expect onkeys 1
+expect arpmode 8
+turn K1 -5
+wait 60
+expect arpmode 0
+# percussion has no loop: the arpeggio, then the keys
+tap HOME
+wait 60
+press SEL
+tapkey w4
+release SEL
+wait 60
+expect sel 4
+tap ARP
+wait 60
+expect mode 2
+expect onkeys 0
+tap ARP
+wait 60
+expect onkeys 1
+tap ARP
+wait 60
+expect mode 7

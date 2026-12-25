@@ -1,0 +1,45 @@
+# stab step on the 3rd degree saved in PHRYGIAN; scale in MENU turned to PSY; the same slot loaded again: other pitch
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+tapkey b6
+tapkey w0
+key w0 down
+wait 40
+turn K4 2
+wait 40
+key w0 up
+tap SAVE
+tapkey w0
+wait 100
+expect slot 1
+tap HOME
+tap PLAY
+wait 50
+wav a.wav
+wait 300
+wavstop
+tap PLAY
+wait 3000
+press HOME
+wait 900
+release HOME
+wait 50
+expect mode 3
+tapkey w6
+turn PRESET 2
+shot menu.png
+tap HOME
+tap SAVE
+tapkey w0
+wait 100
+expect slot 1
+tap HOME
+tap PLAY
+wait 50
+wav b.wav
+wait 300
+wavstop

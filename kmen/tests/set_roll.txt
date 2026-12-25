@@ -1,0 +1,66 @@
+# FX twice and the kick's roll: however its key is lost, the roll does not stay
+wait 600
+tap PLAY
+wait 500
+tap FX
+tap FX
+wait 100
+key b0 down
+wait 400
+expect fx >0
+key b0 up
+wait 60
+expect fx 0
+# its release is lost, and others are tried meanwhile: they do not wind it up again
+key b0 down
+wait 2200
+key w8 down
+wait 60
+key w8 up
+wait 60
+expect fx 0
+key w9 down
+wait 300
+key w9 up
+wait 60
+expect fx 0
+key b0 up
+wait 60
+key b0 down
+wait 300
+expect fx >0
+# FX, or HOME, ends whatever is held
+tap FX
+wait 60
+expect fx 0
+key b0 up
+tap FX
+tap FX
+wait 60
+key b0 down
+wait 200
+tap HOME
+wait 60
+expect fx 0
+wait 3000
+expect fx 0
+key b0 up
+wait 40
+key b0 down
+wait 100
+expect fx >0
+key b0 up
+wait 60
+expect fx 0
+# the ghost learns colours, not rolls
+tap FX
+tap FX
+tap REC
+wait 200
+key b0 down
+wait 500
+key b0 up
+wait 100
+tap REC
+wait 60
+expect ghost 0

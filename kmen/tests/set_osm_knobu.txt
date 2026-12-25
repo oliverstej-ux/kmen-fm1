@@ -1,0 +1,171 @@
+# eight more knobs of every track: SEL + OCT turns the rows, on its FX page OCT alone; kept in a slot; AS NEW takes them off, again brings them back
+wait 4000
+tap PLAY
+wait 500
+press SEL
+tapkey w1
+release SEL
+wait 60
+expect sel 1
+press SEL
+wait 40
+tap OCT+
+wait 40
+expect srow 1
+turn K1 10
+turn K2 -5
+turn K3 12
+turn K4 5
+wait 60
+shot k_bass.png
+tap OCT+
+wait 40
+expect srow 2
+turn K1 15
+turn K2 10
+turn K3 8
+turn K4 -6
+wait 60
+shot k_bass2.png
+release SEL
+wait 60
+expect nk1.0 20
+expect nk1.1 -10
+expect nk1.2 24
+expect nk1.3 10
+expect nk1.4 30
+expect nk1.5 20
+expect nk1.6 16
+expect nk1.7 -12
+expect eq1.0 0
+wait 2500
+tap FX
+wait 60
+expect mode 9
+tap OCT+
+wait 60
+expect frow 1
+shot k_fx1.png
+turn K1 2
+wait 60
+expect nk1.0 24
+tap OCT+
+wait 60
+shot k_fx2.png
+turn ALGO 6
+wait 100
+expect sel 7
+expect frow 2
+turn K1 -10
+wait 60
+expect nk7.4 -20
+turn ALGO 1
+wait 60
+expect sel 0
+tap OCT-
+wait 60
+expect krow 3
+tap OCT-
+wait 60
+expect krow 4
+turn K3 20
+turn K4 10
+shot k_kick.png
+wait 2500
+expect nk0.6 40
+press SAVE
+wait 60
+tapkey w4
+wait 200
+release SAVE
+wait 300
+tap HOME
+wait 60
+press SEL
+tapkey w1
+release SEL
+wait 60
+expect sel 1
+tap SEL
+wait 100
+expect nk1.0 0
+expect nk1.7 0
+tap SEL
+wait 100
+expect nk1.0 24
+tap SEL
+wait 100
+press SAVE
+wait 60
+tapkey w4
+wait 200
+release SAVE
+wait 800
+expect nk1.0 24
+expect nk1.7 -12
+expect nk7.4 -20
+expect nk0.6 40
+expect nk0.7 20
+# the player's shelf keeps them too
+tap HOME
+press SEL
+tapkey w1
+release SEL
+wait 60
+tap SAVE
+wait 100
+tapkey w0
+wait 200
+tap HOME
+press SEL
+tapkey w1
+release SEL
+tap SEL
+wait 100
+expect nk1.0 0
+tap SAVE
+wait 100
+tapkey w0
+wait 200
+expect nk1.0 24
+expect nk1.7 -12
+# the sound's own page: OCT alone goes through its rows, another track or another page begins with the first
+tap HOME
+press SEL
+tapkey w1
+release SEL
+wait 60
+expect mode 7
+tap OCT+
+wait 60
+expect crow 1
+turn K1 -2
+wait 60
+expect nk1.0 20
+shot k_oct.png
+tap OCT+
+tap OCT+
+wait 60
+expect crow 3
+turn K1 3
+wait 60
+expect eq1.0 6
+tap OCT+
+wait 60
+expect crow 0
+tap OCT-
+wait 60
+expect crow 3
+turn ALGO -1
+wait 60
+expect sel 0
+expect crow 0
+tap OCT+
+tap OCT+
+tap OCT+
+wait 60
+turn K1 3
+wait 60
+expect kshp0 3
+shot k_oct_kick.png
+expect scene 0

@@ -1,0 +1,175 @@
+# a die held and a knob turned: chance bit by bit (drift.h). At 0 all is as it was, let go it stays, SAVE held takes it back; every die, the four knobs
+wait 4200
+tap PLAY
+wait 2500
+expect playing 1
+press EDIT
+wait 260
+shot bici_a.png
+turn K1 20
+wait 60
+turn K2 30
+wait 60
+turn K3 35
+wait 60
+turn K4 50
+wait 400
+expect drat0 40
+expect drat3 100
+expect drsame 0
+shot bici_b.png
+turn K1 -40
+turn K2 -40
+turn K3 -40
+turn K4 -60
+wait 120
+expect drat0 0
+expect drsame 1
+turn K1 25
+turn K4 30
+turn K3 25
+turn K2 10
+wait 60
+release EDIT
+wait 300
+expect drsame 0
+wait 900
+expect drsame 0
+press SAVE
+wait 900
+release SAVE
+wait 200
+expect drsame 1
+press ENV
+wait 260
+shot vse_a.png
+turn K1 20
+wait 60
+turn K2 30
+wait 60
+turn K3 35
+wait 60
+turn K4 50
+wait 400
+expect drat0 40
+expect drat3 100
+expect drsame 0
+shot vse_b.png
+turn K1 -40
+turn K2 -40
+turn K3 -40
+turn K4 -60
+wait 120
+expect drat0 0
+expect drsame 1
+turn K1 25
+turn K4 30
+turn K3 25
+turn K2 10
+wait 60
+release ENV
+wait 300
+expect drsame 0
+wait 900
+expect drsame 0
+press SAVE
+wait 900
+release SAVE
+wait 200
+expect drsame 1
+press LFO
+wait 260
+shot melodie_a.png
+turn K1 20
+wait 60
+turn K2 30
+wait 60
+turn K3 35
+wait 60
+turn K4 50
+wait 400
+expect drat0 40
+expect drat3 100
+expect drsame 0
+shot melodie_b.png
+turn K1 -40
+turn K2 -40
+turn K3 -40
+turn K4 -60
+wait 120
+expect drat0 0
+expect drsame 1
+turn K1 25
+turn K4 30
+turn K3 25
+turn K2 10
+wait 60
+release LFO
+wait 300
+expect drsame 0
+wait 900
+expect drsame 0
+press SAVE
+wait 900
+release SAVE
+wait 200
+expect drsame 1
+press GLO
+wait 260
+shot stopa_a.png
+turn K1 20
+wait 60
+turn K2 30
+wait 60
+turn K3 35
+wait 60
+turn K4 50
+wait 400
+expect drat0 40
+expect drat3 100
+expect drsame 0
+shot stopa_b.png
+turn K1 -40
+turn K2 -40
+turn K3 -40
+turn K4 -60
+wait 120
+expect drat0 0
+expect drsame 1
+turn K1 25
+turn K4 30
+turn K3 25
+turn K2 10
+wait 60
+release GLO
+wait 300
+expect drsame 0
+wait 900
+expect drsame 0
+press SAVE
+wait 900
+release SAVE
+wait 200
+expect drsame 1
+# without a knob a die is the die it was
+expect style 0
+press EDIT
+wait 300
+release EDIT
+wait 300
+tap EDIT
+wait 300
+expect drsame 0
+# another change after a drift: SAVE held takes that one back first
+press EDIT
+wait 260
+turn K1 20
+release EDIT
+wait 100
+tap EDIT
+wait 200
+press SAVE
+wait 900
+release SAVE
+wait 200
+expect playing 1

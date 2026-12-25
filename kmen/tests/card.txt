@@ -1,0 +1,57 @@
+# ALGORITHM walks the tracks: along the row of names on LIVE, whose knobs are the lit track's; PRESETS goes in to its sound
+wait 1200
+turn ALGO 1
+wait 300
+expect mode 0
+expect sel 1
+turn PRESET 1
+wait 300
+expect mode 7
+turn PRESET -1
+wait 100
+shot 1.png
+turn PRESET 2
+wait 300
+expect snd1 2
+shot 2.png
+wait 6000
+expect mode 7
+tapkey b4
+wait 40
+expect pat1 4
+turn ALGO 4
+wait 300
+expect sel 5
+key w3 down
+wait 200
+shot 3.png
+key w3 up
+tap SEQ
+wait 300
+expect mode 1
+expect sel 5
+turn ALGO 1
+wait 40
+expect sel 6
+tap HOME
+wait 300
+expect mode 0
+turn ALGO -7
+wait 40
+expect sel 7
+tap HOME
+tap ARP
+tap SEL
+key w0 down
+wait 100
+key w0 up
+wait 50
+expect arpkeys 1
+tap HOME
+wait 50
+expect arpkeys 0
+press SEL
+turn ALGO 3
+release SEL
+wait 40
+expect mode 0

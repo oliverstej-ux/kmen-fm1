@@ -1,0 +1,36 @@
+# scene A: kick on 0. scene B: kick on 0 4 8 12. edit in A, go to B, undo -> B is overwritten by A
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+tapkey b0
+tapkey w0
+tap HOME
+tap OCT+
+wait 50
+tap SEQ
+tapkey w4
+tapkey w8
+tapkey w12
+wait 50
+expect scene 1
+expect vel4 2
+tap HOME
+tap OCT-
+wait 50
+tap SEQ
+tapkey w1
+tap HOME
+tap OCT+
+wait 50
+expect scene 1
+expect vel4 2
+press SAVE
+wait 500
+release SAVE
+wait 100
+expect scene 1
+expect vel4 2
+expect vel8 2

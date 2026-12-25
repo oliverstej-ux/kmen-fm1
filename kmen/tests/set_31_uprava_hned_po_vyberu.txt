@@ -1,0 +1,14 @@
+# CARD/LIVE: another ready pattern (waits for the beat), then at once a step: the step is lost
+wait 2500
+tap PLAY
+wait 1500
+press SEL
+tapkey w0
+release SEL
+tap HOME
+tapkey w8
+tap SEQ
+expect pend 1
+tapkey w1
+wait 500
+expect vel1 1

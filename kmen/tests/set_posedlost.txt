@@ -1,0 +1,40 @@
+# SEL + KICK held + ACID tapped: the acid takes the kick's rhythm, keeps its own sound, can be undone; the filter knob leaves OPEN
+wait 2500
+tap SEQ
+tapkey b0
+wait 40
+expect vel0 2
+expect vel1 0
+tap HOME
+wait 100
+press SEL
+wait 40
+key w0 down
+wait 40
+key w5 down
+wait 40
+key w5 up
+key w0 up
+release SEL
+wait 200
+expect sel 5
+expect on5 1
+shot poss.png
+tap SEQ
+wait 100
+expect vel0 2
+expect vel1 0
+expect vel4 2
+press SAVE
+wait 600
+release SAVE
+wait 300
+tap HOME
+tap HOME
+wait 100
+tap HOME
+tap FX
+wait 100
+turn K1 -1
+wait 40
+expect fp0 48

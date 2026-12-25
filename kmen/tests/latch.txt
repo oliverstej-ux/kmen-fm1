@@ -1,0 +1,33 @@
+wait 600
+tap PLAY
+wait 500
+tap FX
+tap FX
+wait 100
+# a stutter cannot be left on
+press SEL
+tapkey w1
+release SEL
+wait 60
+expect latch 0
+# a phaser can, and any press lets it go
+press SEL
+tapkey w7
+release SEL
+wait 60
+expect latch 262144
+tapkey w7
+wait 60
+expect latch 0
+# HOME lets everything go
+press SEL
+tapkey w4
+release SEL
+wait 60
+expect latch 32768
+tap HOME
+wait 60
+expect latch 0
+expect mode 0
+expect fx 0
+expect playing 1

@@ -1,0 +1,25 @@
+# MELODY, ARP=KEYS, REC, key held 250 ms from 8 ms after the step: must sound once
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+wait 100
+turn SELECT -5
+wait 3000
+tap ARP
+tap ARP
+tap ARP
+tapkey b1
+turn K1 -9
+tap REC
+wait 100
+tap PLAY
+wait 730
+key w4 down
+wait 250
+expect hits5 1
+key w4 up
+wait 100
+expect hits5 1

@@ -1,0 +1,21 @@
+# arp held on ACID; in LIVE the hat is muted; ARP again: the arp must still be on ACID
+wait 2500
+tap ARP
+tapkey b1
+tap SEL
+key w9 down
+key w11 down
+wait 60
+key w9 up
+key w11 up
+tap ARP
+tap ARP
+tap ARP
+tap PLAY
+wait 500
+tapkey w2
+wait 500
+expect hits5 >3
+tap ARP
+wait 50
+expect sel 5

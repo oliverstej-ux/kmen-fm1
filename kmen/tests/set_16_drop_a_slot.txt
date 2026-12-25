@@ -1,0 +1,17 @@
+# build under way (last black key held on LIVE), SAVE opens the slots: what happens to the build?
+wait 2500
+tap SAVE
+tapkey w2
+tap HOME
+tap PLAY
+wait 1000
+key b10 down
+wait 2500
+expect drop 1
+tap SAVE
+wait 60
+expect mode 6
+expect drop 1
+wait 1700
+expect landed 0
+key b10 up

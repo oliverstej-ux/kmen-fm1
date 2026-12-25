@@ -1,0 +1,67 @@
+# DUET: the stab asks, the acid answers a bar later, also while the hand plays on; SEL + REC keeps both
+wait 600
+tap ARP
+tap ARP
+tap ARP
+turn K1 9
+wait 60
+expect arpmode 8
+expect on5 0
+tap PLAY
+wait 300
+key w1 down
+wait 120
+key w1 up
+wait 200
+key w5 down
+wait 120
+key w5 up
+wait 1200
+key w3 down
+wait 1400
+key w3 up
+press SEL
+tap REC
+release SEL
+wait 100
+expect mode 8
+expect pat6 16
+expect pat5 17
+expect on5 1
+expect lpvel0.4 2
+expect lpnote0.4 1
+expect lpbars0 2
+expect lpbars1 2
+expect lpvel1.4 0
+expect lpvel1.20 2
+expect lpnote1.20 5
+expect lpvel1.23 2
+expect lpnote1.23 0
+# a sound's page, SEL tapped: as it was made, and back
+tap HOME
+turn ALGO 1
+wait 60
+expect mode 0
+expect sel 7
+turn PRESET 1
+turn PRESET -1
+wait 60
+expect mode 7
+turn K1 9
+turn K3 -4
+press SEL
+turn K1 6
+release SEL
+wait 60
+expect kb7.0 68
+expect eq7.0 12
+tap SEL
+wait 60
+expect kb7.0 50
+expect kb7.2 50
+expect eq7.0 0
+tap SEL
+wait 60
+expect kb7.0 68
+expect kb7.2 42
+expect eq7.0 12

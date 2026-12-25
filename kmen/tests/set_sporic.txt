@@ -1,0 +1,20 @@
+# the tale as a screensaver (1.12): after 20 s, also with nothing playing and from every page; any touch ends it and the page is still there
+wait 4200
+wait 21500
+shot stoji.png
+wait 4000
+shot stoji2.png
+tap HOME
+wait 200
+shot zpet.png
+tap PLAY
+wait 22000
+shot hraje.png
+tap SEQ
+wait 300
+shot kroky.png
+wait 21500
+shot kroky_sporic.png
+turn K1 1
+wait 200
+shot kroky_zpet.png

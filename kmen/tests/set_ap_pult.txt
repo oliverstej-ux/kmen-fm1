@@ -1,0 +1,17 @@
+# the autopilot's hands on the bands: the last bar before a turn without lows; a held track is left alone; off: nothing is left
+wait 4200
+expect setev3 0
+tap PLAY
+wait 400
+expect ap2.2 0
+expect ap1.0 0
+wait 23400
+expect bar 15
+expect ap1.0 -50
+expect ap2.2 0
+wait 1600
+expect ap1.0 0
+expect setev0 0
+wait 1700
+expect ap2.2 0
+expect ap7.1 0

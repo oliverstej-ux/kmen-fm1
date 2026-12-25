@@ -1,0 +1,41 @@
+# KICK ROLL: only under a finger, never kept with SEL, and a key that never comes up does not leave it on
+wait 2500
+tap PLAY
+wait 600
+tap FX
+wait 60
+tap FX
+wait 60
+expect mode 5
+press SEL
+tapkey b0
+release SEL
+wait 60
+expect rolls 0
+key b0 down
+wait 500
+expect rolls 1
+wait 7000
+expect rolls 0
+key b0 up
+wait 60
+key b0 down
+wait 100
+expect rolls 1
+key b0 up
+wait 100
+expect rolls 0
+# taught to the ghost for four whole bars it rolls two of them at most
+tap REC
+wait 60
+key b0 down
+wait 6100
+key b0 up
+tap REC
+wait 9000
+tap HOME
+wait 60
+tap HOME
+wait 100
+expect ghost 0
+expect rolls 0

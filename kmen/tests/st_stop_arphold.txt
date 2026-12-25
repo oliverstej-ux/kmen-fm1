@@ -1,0 +1,23 @@
+# notes HOLD keeps go when the music stops
+wait 2600
+tap PLAY
+wait 500
+tap ARP
+wait 100
+tap SEL
+wait 60
+key w1 down
+key w4 down
+wait 200
+key w1 up
+key w4 up
+wait 500
+expect arpkeys >0
+tap PLAY
+wait 300
+expect playing 0
+expect arpkeys 0
+wait 6000
+peakreset
+wait 1000
+expect peak_db_max <-60

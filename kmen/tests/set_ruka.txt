@@ -1,0 +1,119 @@
+# REC held and a knob turned: the knob goes on moving as the hand did, on any track; kept with the project; SEL tapped: still, again: back
+wait 4200
+tap PLAY
+wait 700
+turn PRESET 1
+wait 46
+wait 200
+expect mode 7
+press REC
+wait 60
+turn K1 4
+wait 158
+wait 100
+turn K1 4
+wait 126
+wait 60
+turn K1 -6
+wait 190
+wait 40
+expect mode 7
+release REC
+wait 80
+expect hands 1
+expect hbars0 1
+expect kb0_0 50
+expect mode 7
+expect rec 0
+wait 400
+shot ruka.png
+# REC tapped is still REC
+tap REC
+wait 80
+expect rec 1
+expect mode 1
+tap HOME
+wait 60
+# on LIVE, another track, two bars
+press SEL
+wait 30
+tapkey w6
+wait 30
+release SEL
+wait 50
+tap HOME
+wait 100
+press REC
+wait 50
+turn K1 5
+wait 110
+wait 700
+turn K1 5
+wait 110
+wait 600
+turn K1 5
+wait 110
+wait 100
+release REC
+wait 60
+expect hands 2
+expect hbars1 2
+# a short shake there and back is a movement too
+press REC
+wait 40
+turn K3 3
+wait 78
+turn K3 -3
+wait 78
+wait 100
+release REC
+wait 60
+expect hands 3
+# an effect's knob
+tap HOME
+tap FX
+wait 100
+expect mode 4
+press REC
+wait 40
+turn K1 -12
+wait 222
+wait 300
+turn K1 12
+wait 222
+release REC
+wait 60
+expect hands 4
+expect colour 1
+shot rukafx.png
+tap HOME
+wait 60
+tap HOME
+wait 100
+expect hands 3
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 4500
+expect hands 3
+expect hbars1 2
+expect snd0 >0
+expect hv0 0
+tap PLAY
+wait 2000
+press SEL
+wait 30
+tapkey w0
+wait 60
+release SEL
+wait 60
+turn PRESET 1
+wait 80
+expect sel 0
+tap SEL
+wait 80
+expect hands 2
+tap SEL
+wait 80
+expect hands 3

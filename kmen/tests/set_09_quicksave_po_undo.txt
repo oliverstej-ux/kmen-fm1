@@ -1,0 +1,32 @@
+# my set is slot 1 (160 BPM), load slot 2 (190), SAVE held = back to my set, SAVE SAVE = quick save. Slot 2 must stay 190
+wait 2500
+turn SELECT 35
+wait 50
+expect bpm 190
+tap SAVE
+tapkey w1
+wait 100
+expect slot 2
+turn SELECT -30
+wait 50
+tapkey w0
+wait 100
+expect slot 1
+expect bpm 160
+tapkey w1
+wait 100
+expect bpm 190
+press SAVE
+wait 500
+release SAVE
+wait 100
+expect bpm 160
+expect slot 1
+tap SAVE
+wait 100
+turn SELECT 10
+wait 50
+tapkey w1
+wait 100
+expect slot 2
+expect bpm 190

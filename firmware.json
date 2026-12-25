@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "kmen",
+  "name": "KMEN",
+  "license": "MPL-2.0",
+  "tagline": "a live tekno machine",
+  "description": "Tekno you can play at once: eight tracks, a kick you shape with four knobs, random TRIBE, HYPNOTIC and HARD grooves, and one key for the drop.",
+  "tags": [
+    "groovebox",
+    "drum-machine",
+    "generative"
+  ],
+  "hardware": {
+    "models": [
+      "FM-1"
+    ],
+    "flash": [
+      "856014",
+      "B36014"
+    ],
+    "features": [
+      "usb-audio-in",
+      "usb-audio-out",
+      "screen-reader"
+    ]
+  },
+  "install": "https://kmen.app/install/",
+  "site": "https://kmen.app/",
+  "screenshot": "docs/card.png",
+  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (Hügelton Instruments)."
+}

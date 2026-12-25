@@ -1,0 +1,45 @@
+# SEL + the kick's knobs: it moves by itself, is kept with the project, and STILL stops it
+wait 2500
+turn PRESET 1
+turn PRESET -1
+wait 60
+tap FX
+wait 60
+press SEL
+wait 40
+turn K3 8
+turn K2 -6
+wait 40
+shot kmod.png
+release SEL
+wait 60
+expect mode 9
+expect kmod2 40
+expect kmod1 -30
+expect kmod0 0
+tap PLAY
+wait 1200
+expect kmv1 <50
+wait 3300
+expect kmv2 >56
+shot kmod2.png
+tap PLAY
+wait 8000
+reboot
+wait 4500
+expect kmod2 40
+expect kmod1 -30
+press SEL
+wait 40
+turn K3 -8
+turn K2 6
+release SEL
+wait 60
+expect kmod2 0
+expect kmod1 0
+tap PLAY
+wait 3000
+expect kmv1 50
+tap ENV
+wait 3000
+expect kmod1 0

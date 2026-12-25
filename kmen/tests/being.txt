@@ -1,0 +1,78 @@
+wait 1200
+shot b00.png
+tap PLAY
+wait 700
+shot b01.png
+press SEL
+tapkey w0
+release SEL
+wait 40
+turn PRESET 1
+wait 600
+turn K3 22
+wait 120
+shot b02.png
+press SEL
+tapkey w3
+release SEL
+wait 40
+turn PRESET 4
+wait 600
+turn K3 22
+wait 120
+shot b03.png
+press SEL
+tapkey w6
+release SEL
+wait 40
+turn PRESET 13
+wait 600
+turn K3 22
+wait 120
+shot b04.png
+press SEL
+tapkey w5
+release SEL
+wait 40
+turn PRESET 7
+wait 600
+turn K3 22
+wait 120
+shot b05.png
+press SEL
+tapkey w4
+release SEL
+wait 40
+turn PRESET 3
+wait 600
+turn K3 22
+wait 120
+shot b06.png
+expect knob2 >55
+wait 3200
+press SAVE
+wait 20
+release SAVE
+wait 400
+shot b08.png
+tap HOME
+wait 300
+shot b09.png
+wait 21000
+shot b10.png
+wait 300
+shot b11.png
+press SEL
+tapkey w1
+release SEL
+wait 40
+turn PRESET -14
+wait 500
+key w0 down
+wait 260
+shot b12.png
+turn K2 25
+turn K4 20
+wait 500
+shot b13.png
+key w0 up

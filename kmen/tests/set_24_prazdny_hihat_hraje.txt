@@ -1,0 +1,15 @@
+# start empty, only a kick: the hat track has no step, yet hats sound
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+tapkey b0
+tapkey w0
+tapkey w4
+tapkey w8
+tapkey w12
+tap PLAY
+wait 30000
+expect hits2 0

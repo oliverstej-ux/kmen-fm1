@@ -1,0 +1,14 @@
+# build held, OCT+ brings scene B: does the build go on, and does it land right?
+wait 2500
+tap PLAY
+wait 1000
+key b10 down
+wait 2500
+tap OCT+
+wait 500
+expect scene 1
+expect drop 1
+key b10 up
+wait 1700
+expect landed 1
+expect drop 0

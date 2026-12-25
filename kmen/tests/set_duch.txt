@@ -1,0 +1,69 @@
+# THE GHOST: pads played while it listens come back every four bars (6194 ms at 155), and nothing keeps it against the will
+wait 600
+tap PLAY
+wait 1000
+tap FX
+tap FX
+wait 60
+tap REC
+expect ghrec 1
+expect rec 0
+wait 300
+key w8 down
+wait 250
+key w8 up
+wait 60
+expect hand 0
+expect ghost 524288
+tap REC
+expect ghrec 0
+expect mode 5
+# (began about 1540 ms after PLAY; the same place a round later)
+wait 5480
+expect ghnow 0
+wait 420
+expect ghnow 524288
+wait 500
+expect ghnow 0
+# it plays on other pages too, and is silent when nothing plays
+tap HOME
+wait 5550
+expect ghnow 524288
+expect colour 1
+tap PLAY
+wait 100
+expect fx 0
+tap PLAY
+wait 200
+# HOME on LIVE sends it away
+tap HOME
+wait 60
+expect ghost 0
+expect colour 0
+expect mode 0
+# a drop is never learnt; a stutter held for ever is let go after two bars, every round
+tap FX
+tap REC
+expect mode 5
+expect ghrec 1
+key b10 down
+wait 300
+key b10 up
+wait 60
+expect ghost 0
+key w0 down
+wait 7000
+key w0 up
+tap REC
+wait 9000
+expect playing 1
+# held REC: gone
+press REC
+wait 600
+release REC
+expect ghost 0
+expect ghrec 0
+expect ghnow 0
+tap FX
+tap FX
+expect mode 0

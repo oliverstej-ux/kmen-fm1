@@ -1,0 +1,118 @@
+wait 1200
+press SEL
+tapkey w0
+release SEL
+wait 40
+turn PRESET 1
+wait 700
+key w0 down
+wait 110
+shot f0a.png
+wait 170
+shot f0b.png
+wait 500
+key w0 up
+wait 2400
+press SEL
+tapkey w1
+release SEL
+wait 40
+turn PRESET 2
+wait 700
+key w0 down
+wait 110
+shot f1a.png
+wait 170
+shot f1b.png
+wait 500
+key w0 up
+wait 2400
+press SEL
+tapkey w2
+release SEL
+wait 40
+turn PRESET 3
+wait 700
+key w0 down
+wait 110
+shot f2a.png
+wait 170
+shot f2b.png
+wait 500
+key w0 up
+wait 2400
+press SEL
+tapkey w3
+release SEL
+wait 40
+turn PRESET 1
+wait 700
+key w0 down
+wait 110
+shot f3a.png
+wait 170
+shot f3b.png
+wait 500
+key w0 up
+wait 2400
+press SEL
+tapkey w4
+release SEL
+wait 40
+turn PRESET 9
+wait 700
+key w0 down
+wait 110
+shot f4a.png
+wait 170
+shot f4b.png
+wait 500
+key w0 up
+wait 2400
+press SEL
+tapkey w5
+release SEL
+wait 40
+turn PRESET 14
+wait 700
+key w0 down
+wait 110
+shot f5a.png
+wait 170
+shot f5b.png
+wait 500
+key w0 up
+wait 2400
+press SEL
+tapkey w6
+release SEL
+wait 40
+turn PRESET 8
+wait 700
+key w0 down
+wait 110
+shot f6a.png
+wait 170
+shot f6b.png
+wait 500
+key w0 up
+wait 2400
+press SEL
+tapkey w7
+release SEL
+wait 40
+turn PRESET 9
+wait 700
+key w0 down
+wait 110
+shot f7a.png
+wait 170
+shot f7b.png
+wait 500
+key w0 up
+wait 2400
+tap PLAY
+wait 13200
+shot g1.png
+wait 200
+shot g2.png

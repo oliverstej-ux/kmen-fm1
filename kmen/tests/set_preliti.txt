@@ -1,0 +1,116 @@
+# OCT held: the next scene flows in, a track a bar, the kick last; OCT tapped: at once, as before
+wait 1500
+tap PLAY
+wait 700
+tap OCT+
+wait 500
+expect scene 1
+expect flow 0
+# scene B becomes another style
+press ENV
+wait 40
+tapkey w3
+wait 40
+release ENV
+wait 900
+expect style 3
+tap OCT-
+wait 900
+expect scene 0
+expect style 0
+press OCT+
+wait 600
+release OCT+
+wait 100
+expect scene 1
+expect flow >0
+shot flow.png
+wait 1700
+expect style 3
+expect flow >0
+shot flow2.png
+# muted before it has come: it stays silent
+tapkey w1
+wait 60
+expect on1 0
+wait 14000
+expect flow 0
+expect on1 0
+expect scene 1
+expect style 3
+# back, and steps opened in the middle: that track comes at once; stop: all of it is there
+press OCT-
+wait 600
+release OCT-
+wait 200
+expect scene 0
+expect flow >0
+tap SEQ
+wait 300
+tapkey w5
+wait 100
+expect flow >0
+tap SEQ
+wait 100
+tap PLAY
+wait 400
+expect flow 0
+expect style 0
+# held while nothing plays: the scene, at once
+press OCT+
+wait 600
+release OCT+
+wait 100
+expect scene 1
+expect flow 0
+# a tap in the middle cuts
+tap PLAY
+wait 600
+press OCT-
+wait 600
+release OCT-
+wait 300
+expect flow >0
+tap OCT-
+wait 700
+expect flow 0
+expect scene 7
+# a new groove in the middle: all of it is the new one
+tap OCT+
+wait 900
+press OCT+
+wait 600
+release OCT+
+wait 300
+expect flow >0
+press ENV
+wait 40
+tapkey w2
+wait 40
+release ENV
+wait 900
+expect flow 0
+expect style 2
+# held into a scene that is still empty: a new groove of the same style flows in, the old one waits
+tap OCT+
+wait 60
+shot copy.png
+wait 900
+expect scene 2
+press OCT+
+wait 600
+release OCT+
+wait 60
+shot new.png
+expect scene 3
+expect flow >0
+wait 15000
+expect flow 0
+expect style 2
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 1500
+expect scene 3
+expect style 2

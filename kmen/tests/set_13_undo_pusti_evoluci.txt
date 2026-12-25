@@ -1,0 +1,38 @@
+# built from nothing: only a kick and a bass. One UNDO, 17 bars: do the empty tracks stay empty, muted ones muted?
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+tapkey b0
+tapkey w0
+tapkey w4
+tapkey w8
+tapkey w12
+tapkey b1
+tapkey w2
+tapkey w6
+tapkey w9
+press SAVE
+wait 500
+release SAVE
+tap PLAY
+wait 30000
+tapkey b0
+wait 30
+expect vel0 2
+expect vel7 0
+expect vel11 0
+expect vel14 0
+tapkey b2
+wait 30
+expect vel1 0
+expect vel2 0
+expect vel3 0
+expect vel5 0
+expect vel9 0
+expect hits2 0
+expect hits4 0
+expect hits5 0
+expect hits6 0

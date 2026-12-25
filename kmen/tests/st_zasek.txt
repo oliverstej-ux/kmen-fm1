@@ -1,0 +1,40 @@
+# a stutter never stays: neither after the finger nor under a key that is stuck
+wait 600
+tap PLAY
+wait 500
+tap FX
+tap FX
+wait 100
+key w0 down
+wait 800
+expect loops 1
+key w0 up
+wait 60
+expect loops 0
+# stuck down: four bars, and it lets go; the music plays on
+key w0 down
+wait 3000
+expect loops 1
+wait 5500
+expect loops 0
+expect playing 1
+key w0 up
+wait 60
+# the next press works again; one after another they are all counted from their own start
+key w1 down
+wait 400
+expect loops 1
+key w1 up
+wait 60
+expect loops 0
+key b7 down
+wait 9000
+expect loops 0
+key b7 up
+# other effects may be held for as long as you like
+key w8 down
+wait 9000
+expect fx >0
+key w8 up
+wait 60
+expect loops 0

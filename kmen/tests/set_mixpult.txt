@@ -1,0 +1,76 @@
+# OCT held + SELECT: two scenes on two decks, there and back, and all the way over
+wait 4200
+tap PLAY
+wait 600
+press OCT+
+wait 60
+turn SELECT 8
+wait 540
+wait 60
+expect mix 24
+expect mixin >0
+expect scene 0
+expect bpm 155
+release OCT+
+wait 800
+expect mix 24
+expect scene 0
+shot mix.png
+press OCT+
+wait 700
+turn SELECT 12
+wait 780
+wait 60
+expect mix 60
+release OCT+
+wait 60
+press OCT-
+wait 40
+turn SELECT -20
+wait 1260
+wait 60
+release OCT-
+expect mix -1
+expect scene 0
+wait 900
+expect mixin 0
+# held until it flows, then the hand takes over
+press OCT+
+wait 700
+expect flow >0
+turn SELECT 10
+wait 660
+wait 60
+expect flow 0
+expect mix 30
+expect scene 0
+turn SELECT 30
+wait 1860
+wait 60
+release OCT+
+expect mix -1
+expect scene 1
+# tapped half way: over to the nearer
+press OCT-
+wait 40
+turn SELECT 20
+wait 1260
+release OCT-
+wait 60
+expect mix 60
+tap OCT-
+wait 60
+expect mix -1
+expect scene 0
+# stopped half way
+press OCT+
+wait 40
+turn SELECT 5
+wait 360
+release OCT+
+wait 60
+expect mix 15
+tap PLAY
+wait 200
+expect mix -1
+expect scene 0

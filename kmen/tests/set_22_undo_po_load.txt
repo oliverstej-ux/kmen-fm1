@@ -1,0 +1,22 @@
+# load a slot over unsaved work, change one thing, undo twice: is the work reachable?
+wait 2500
+tap SAVE
+tapkey w1
+wait 100
+turn SELECT 20
+wait 50
+expect bpm 175
+tapkey w1
+wait 100
+expect bpm 155
+tap SEQ
+tapkey w1
+press SAVE
+wait 500
+release SAVE
+wait 50
+press SAVE
+wait 500
+release SAVE
+wait 50
+expect bpm 175

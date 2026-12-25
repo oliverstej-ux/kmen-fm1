@@ -1,0 +1,33 @@
+# what a drop lands in is what was chosen when it wound up: ALL chosen on the way must not land in an empty groove (up to 1.07 it did)
+wait 4000
+tap PLAY
+wait 1000
+expect seen0 >0
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+expect after 0
+key w2 down
+wait 900
+tapkey b4
+wait 60
+expect after 4
+wait 900
+key w2 up
+wait 900
+expect gdone 1
+expect seen0 >0
+tap HOME
+wait 100
+press SEL
+wait 60
+tapkey w9
+wait 200
+tapkey w8
+wait 60
+release SEL
+wait 2500
+expect seen0 >0

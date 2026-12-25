@@ -1,0 +1,31 @@
+# own kick, then a style HELD (its harder twin), then undo. Expected: my kick back (vel0 2, vel1 2, vel4 0)
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+tapkey b0
+tapkey w0
+tapkey w2
+tapkey w6
+tap PLAY
+wait 1000
+expect vel4 0
+expect bpm 155
+press ENV
+wait 40
+tapkey w6
+wait 40
+release ENV
+wait 1500
+expect style 6
+press SAVE
+wait 500
+release SAVE
+wait 1000
+expect style 0
+expect vel2 2
+expect vel4 0
+expect vel6 2
+expect bpm 155

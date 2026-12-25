@@ -1,0 +1,96 @@
+# TRIP: SEL + SELECT; HOME lets it go; the dice of small changes; the menu gives way
+wait 1500
+tap PLAY
+wait 1200
+expect trip 0
+expect colour 0
+press SEL
+wait 40
+turn SELECT 15
+wait 40
+release SEL
+wait 100
+expect trip 60
+expect colour 1
+expect bpm 155
+expect mode 0
+wait 3000
+press SEL
+turn SELECT 30
+release SEL
+wait 60
+expect trip 100
+wait 4000
+tap HOME
+wait 60
+expect trip 0
+expect colour 0
+expect mode 0
+turn SELECT 2
+wait 40
+expect bpm 157
+# a little otherwise: the acid, then back
+press SEL
+wait 20
+tap LFO
+wait 20
+release SEL
+wait 700
+expect pend 0
+press SEL
+wait 20
+tap EDIT
+wait 20
+release SEL
+wait 700
+expect mode 0
+press SAVE
+wait 600
+release SAVE
+wait 600
+expect mode 0
+# a die thrown in the menu: it leads out of it
+press HOME
+wait 900
+release HOME
+wait 100
+expect mode 3
+tap ENV
+wait 100
+expect mode 0
+# taken back and again: SAVE held, SEL + SAVE
+tapkey w1
+wait 60
+expect on1 0
+tapkey w1
+wait 60
+press SEL
+wait 20
+tapkey w0
+wait 20
+release SEL
+wait 200
+press ENV
+wait 40
+tapkey w2
+wait 40
+release ENV
+wait 900
+expect style 2
+press SAVE
+wait 600
+release SAVE
+wait 900
+expect style 0
+press SEL
+wait 30
+tap SAVE
+wait 30
+release SEL
+wait 900
+expect style 2
+press SAVE
+wait 600
+release SAVE
+wait 900
+expect style 0

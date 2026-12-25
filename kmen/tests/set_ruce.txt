@@ -1,0 +1,114 @@
+# playing by hand: a held key repeats, glides, OCT bends it and lets it back; the machine answers a bar
+wait 600
+tap ARP
+tap ARP
+tap ARP
+wait 60
+expect mode 2
+turn K1 -1
+wait 60
+expect arpmode 0
+# nothing plays: REPEAT runs by its own clock
+turn K2 4
+wait 60
+expect rep 4
+key w3 down
+wait 1000
+expect handdeg 3
+expect sung0 3
+expect sung8 3
+expect sung16 3
+key w3 up
+wait 60
+turn K2 -9
+wait 60
+expect rep 0
+# GLIDE: the knob here, SEL + knob 4 on the page of the track's own effects
+turn K3 20
+wait 60
+expect gl6 40
+tap FX
+wait 60
+expect mode 9
+press SEL
+turn K4 -5
+release SEL
+wait 60
+tap ARP
+tap ARP
+wait 60
+expect mode 8
+expect gl6 30
+# OCT tapped moves the keys, held it bends and changes nothing for good
+tap ARP
+wait 60
+expect mode 2
+tap OCT+
+wait 60
+expect arpbase 7
+expect bend3 0
+tap OCT-
+wait 60
+expect arpbase 0
+key w1 down
+press OCT-
+wait 1400
+expect bend3 -119
+release OCT-
+wait 800
+expect bend3 0
+expect arpbase 0
+key w1 up
+# left while it is held: nothing stays bent
+press OCT+
+wait 600
+tap HOME
+wait 900
+expect bend3 0
+release OCT+
+wait 60
+expect arpbase 0
+expect scene 0
+# the wheel of a MIDI keyboard: two semitones, and back
+tap ARP
+midi E0 7F 7F
+wait 300
+midi 90 40 60
+wait 300
+expect bend3 19
+midi E0 00 40
+wait 900
+expect bend3 0
+midi 80 40 00
+tap HOME
+wait 60
+# ANSWER: played in one bar, answered in the next, then its own melody again
+tap ARP
+tap ARP
+tap ARP
+turn K1 1
+wait 60
+expect arpmode 7
+tap PLAY
+wait 300
+key w1 down
+wait 120
+key w1 up
+wait 200
+key w5 down
+wait 120
+key w5 up
+wait 300
+expect answers 0
+wait 1700
+expect answers 2
+wait 3200
+expect answers 0
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 1500
+expect gl6 30
+expect rep 0
+expect arpmode 7

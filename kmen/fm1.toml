@@ -1,0 +1,16 @@
+# KMEN's build settings (fm1-base tools/build.py)
+name = "KMEN"
+id_prefix = "FM-1_2369"
+usb_manufacturer = "KMEN"
+usb_product = "KMEN FM-1"
+o2 = []
+ble = false
+tagline = "a live tekno machine"
+licence = "MPL-2.0"
+description = "Tekno you can play at once: eight tracks, a kick you shape with four knobs, random TRIBE, HYPNOTIC and HARD grooves, and one key for the drop."
+tags = ["groovebox", "drum-machine", "generative"]
+backlight = true
+web_cflags = ["-O3", "-msimd128"]
+font_trim = true
+ir_pass = "tools/ir_cold.py"
+headphones = true

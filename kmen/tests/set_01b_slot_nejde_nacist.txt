@@ -1,0 +1,23 @@
+# default arpeggio (UP, 2 OCT), OCT+ twice, top white key, REC for a bar; saved to slot 5; loaded again: refused
+wait 2500
+tap ARP
+tapkey b1
+tap OCT+
+tap OCT+
+tap PLAY
+wait 300
+tap REC
+key w15 down
+wait 2000
+key w15 up
+tap REC
+tap SAVE
+tapkey w4
+wait 100
+expect slot 5
+turn SELECT 9
+wait 50
+tapkey w4
+wait 100
+shot odmitnuto.png
+expect bpm 155

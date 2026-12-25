@@ -1,0 +1,38 @@
+# two scenes in a chain: eight bars each, on the bar; one scene alone ends it
+wait 600
+tap PLAY
+wait 700
+press SEL
+tapkey w9
+wait 300
+expect scene 1
+key w9 down
+wait 60
+tapkey w11
+wait 60
+expect chain 10
+key w9 up
+release SEL
+expect scene 1
+# 155 BPM: a bar is 1548 ms; PLAY + 700 ms so far, so bar 8 begins about 12.4 s after PLAY
+wait 9500
+expect scene 1
+wait 3300
+expect scene 3
+wait 12400
+expect scene 1
+# kept with the project
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 1500
+expect chain 10
+tap PLAY
+wait 500
+press SEL
+tapkey w8
+release SEL
+wait 100
+expect chain 0
+expect scene 0

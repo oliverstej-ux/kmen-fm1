@@ -1,0 +1,23 @@
+# the hints of LIVE go as each step is taken
+wait 600
+tap PLAY
+wait 200
+expect learnt 0
+tapkey w1
+expect learnt 1
+tapkey w9
+expect learnt 3
+tap ARP
+tap ARP
+expect learnt 7
+tap HOME
+tap HOME
+tap HOME
+key b10 down
+wait 100
+expect learnt 15
+key b10 up
+press SEL
+wait 900
+release SEL
+expect learnt 31

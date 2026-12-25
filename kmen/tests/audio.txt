@@ -1,0 +1,70 @@
+wait 600
+master 4096
+tap PLAY
+wait 300
+wav s0.wav
+wait 5000
+wavstop
+press ENV
+wait 40
+tapkey w1
+wait 40
+release ENV
+wait 2500
+wav s1.wav
+wait 5000
+wavstop
+press ENV
+wait 40
+tapkey w2
+wait 40
+release ENV
+wait 2500
+wav s2.wav
+wait 5000
+wavstop
+press ENV
+wait 40
+tapkey w3
+wait 40
+release ENV
+wait 2500
+wav s3.wav
+wait 5000
+wavstop
+press ENV
+wait 40
+tapkey w4
+wait 40
+release ENV
+wait 2500
+wav s4.wav
+wait 5000
+wavstop
+press ENV
+wait 40
+tapkey w5
+wait 40
+release ENV
+wait 2500
+wav s5.wav
+wait 5000
+wavstop
+press ENV
+wait 40
+tapkey w6
+wait 40
+release ENV
+wait 2500
+wav s6.wav
+wait 5000
+wavstop
+press ENV
+wait 40
+tapkey w7
+wait 40
+release ENV
+wait 2500
+wav s7.wav
+wait 5000
+wavstop

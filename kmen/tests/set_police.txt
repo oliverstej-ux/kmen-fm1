@@ -1,0 +1,103 @@
+# the shelf: SAVE on a sound's page. A free place keeps the sound, a full one gives it back in any project; tapped again: the one before
+wait 4200
+tap PLAY
+wait 500
+press SEL
+wait 30
+tapkey w5
+wait 30
+release SEL
+wait 60
+turn PRESET 3
+wait 100
+expect mode 7
+expect snd5 11
+turn K1 10
+turn K3 -5
+press SEL
+wait 40
+turn K1 -10
+wait 40
+release SEL
+wait 60
+tap SAVE
+wait 100
+expect mode 6
+expect shelf 1
+expect shelf2 0
+shot police_prazdna.png
+tapkey w2
+wait 200
+expect shelf2 1
+shot police.png
+tap HOME
+wait 60
+turn PRESET 2
+turn K1 -20
+wait 100
+expect snd5 13
+expect kb5.0 30
+expect eq5.0 -20
+press SEL
+wait 40
+turn K1 10
+wait 40
+release SEL
+wait 60
+expect eq5.0 0
+tap SAVE
+wait 100
+tapkey w2
+wait 100
+expect snd5 11
+expect kb5.0 70
+expect kb5.2 40
+expect eq5.0 -20
+tapkey w2
+wait 100
+expect snd5 13
+expect kb5.0 30
+expect eq5.0 0
+# the other eight keys try it, nothing is saved there
+tapkey w10
+wait 100
+expect mode 6
+# SAVE again: the projects; from LIVE at once the projects
+tap SAVE
+wait 100
+expect mode 6
+expect shelf 0
+tap HOME
+wait 60
+tap SAVE
+wait 100
+expect shelf 0
+tap HOME
+wait 9000
+# off and on: it is still there, and another track has its own
+reboot
+wait 4200
+turn PRESET 1
+turn PRESET -1
+wait 60
+tap SAVE
+wait 100
+expect shelf 1
+expect sel 5
+expect shelf2 1
+turn ALGO 1
+wait 60
+expect sel 6
+expect mode 6
+expect shelf 1
+expect shelf2 0
+turn ALGO -1
+wait 60
+expect sel 5
+turn PRESET 1
+turn K1 5
+wait 60
+tapkey w2
+wait 100
+expect snd5 11
+expect kb5.0 70

@@ -1,0 +1,102 @@
+# LIFE: SELECT on a sound's page; elsewhere it is the tempo; AS NEW, ALL STILL, a slot and the shelf know it
+wait 4000
+tap PLAY
+wait 500
+expect life1 0
+expect movers 0
+press SEL
+tapkey w1
+release SEL
+wait 100
+expect mode 7
+turn SELECT 10
+wait 60
+expect life1 40
+expect movers 1
+shot z1.png
+turn SELECT 40
+wait 60
+expect life1 100
+turn SELECT -10
+wait 60
+expect life1 60
+# another sound, another way, as much of it
+turn PRESET 3
+wait 60
+expect life1 60
+tap FX
+wait 60
+turn SELECT 5
+wait 60
+expect life1 80
+wait 2000
+# the drone lies elsewhere in the project
+turn ALGO 6
+wait 60
+expect sel 7
+turn SELECT 5
+wait 60
+expect life7 20
+expect life1 80
+press SAVE
+wait 60
+tapkey w5
+wait 200
+release SAVE
+wait 300
+tap HOME
+wait 100
+press SEL
+tapkey w1
+release SEL
+wait 60
+tap SEL
+wait 100
+expect life1 0
+tap SEL
+wait 100
+expect life1 80
+tap SAVE
+wait 100
+tapkey w1
+wait 200
+tap HOME
+wait 60
+press SEL
+tap HOME
+release SEL
+wait 100
+expect life1 0
+expect life7 0
+expect movers 0
+press SAVE
+wait 60
+tapkey w5
+wait 200
+release SAVE
+wait 800
+expect life1 80
+expect life7 20
+tap HOME
+wait 60
+press SEL
+tapkey w2
+wait 60
+tapkey w1
+release SEL
+wait 60
+tap SEL
+wait 100
+expect life1 0
+tap SAVE
+wait 100
+tapkey w1
+wait 200
+expect life1 80
+tap HOME
+wait 100
+turn SELECT 3
+wait 60
+expect life1 80
+tap PLAY
+wait 3000

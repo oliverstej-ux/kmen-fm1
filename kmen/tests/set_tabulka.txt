@@ -1,0 +1,56 @@
+# the track's table: pattern turned over, an effect of its own, kept with the project
+wait 2500
+press SEQ
+wait 60
+tapkey b10
+tapkey b3
+wait 60
+release SEQ
+wait 60
+expect sel 3
+expect mode 1
+tapkey w0
+tapkey w4
+tapkey w5
+wait 60
+press SEQ
+wait 60
+tapkey w0
+wait 60
+release SEQ
+wait 60
+expect mode 1
+expect vel0 2
+expect vel4 0
+expect vel11 1
+expect vel12 2
+press SEQ
+wait 60
+tapkey w1
+wait 60
+expect vel15 2
+expect vel10 1
+tapkey w2
+wait 60
+expect vel0 2
+tapkey w8
+wait 60
+expect ins3 1
+tapkey w14
+wait 60
+expect ins3 7
+tapkey w14
+wait 60
+expect ins3 0
+tapkey w11
+wait 60
+expect ins3 4
+shot table2.png
+release SEQ
+wait 100
+shot steps.png
+wait 6000
+reboot
+wait 4500
+expect ins3 4
+expect on3 1

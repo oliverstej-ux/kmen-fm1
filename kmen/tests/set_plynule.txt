@@ -1,0 +1,67 @@
+# a scene flows in: every track melts over beat by beat, eight bars in all; four or sixteen from the menu; the harmony stays to the end
+wait 600
+tap PLAY
+wait 700
+# into an empty scene: a new groove, and the old one waits
+press OCT+
+wait 600
+release OCT+
+wait 60
+expect scene 1
+expect flow >0
+expect flowbars 8
+# 155 BPM: a bar is 1548 ms; after five bars the kick is still the old one's, after nine all is there
+wait 7700
+expect flow >0
+expect melt0 >0
+shot plyne.png
+wait 6300
+expect flow 0
+expect flowbars 0
+expect melt0 0
+# another one before the first is over; a tap cuts it
+press OCT-
+wait 600
+release OCT-
+wait 5000
+expect flow >0
+press OCT+
+wait 600
+release OCT+
+wait 200
+expect scene 1
+wait 14000
+expect flow 0
+press OCT-
+wait 600
+release OCT-
+wait 3000
+tap OCT-
+wait 700
+expect flow 0
+expect flowbars 0
+expect melt0 0
+# stopped half way: all of it is there
+tap OCT+
+wait 700
+press OCT+
+wait 600
+release OCT+
+wait 3000
+expect flow >0
+tap PLAY
+wait 200
+expect flow 0
+expect melt0 0
+# stopped and begun again at once
+tap PLAY
+wait 1700
+press OCT-
+wait 600
+release OCT-
+wait 6000
+expect flow >0
+tap PLAY
+tap PLAY
+wait 2000
+expect flow 0

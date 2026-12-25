@@ -1,0 +1,133 @@
+# the DROPS: FX three times, or FX held + OCT. Held one of eight winds up, let go it lands on the beat; or by itself after so many bars
+wait 4000
+tap PLAY
+wait 1000
+tap FX
+wait 60
+tap FX
+wait 60
+expect bank 0
+tap FX
+wait 60
+expect mode 5
+expect bank 1
+shot d_klid.png
+key w1 down
+wait 3000
+expect gest 2
+shot d_kick.png
+expect gdone 0
+key w1 up
+wait 600
+expect gest 0
+expect gdone 1
+key w2 down
+wait 2500
+expect gest 3
+shot d_coil.png
+key w2 up
+wait 600
+expect gdone 2
+key w3 down
+wait 3300
+expect gest 4
+key w3 up
+wait 600
+expect gdone 3
+key w4 down
+wait 2500
+key w4 up
+wait 600
+key w5 down
+wait 2500
+key w5 up
+wait 600
+key w6 down
+wait 2500
+key w6 up
+wait 600
+key w7 down
+wait 1500
+expect gest 8
+key w7 up
+wait 600
+expect gdone 7
+expect gest 0
+tapkey w8
+wait 500
+tapkey w9
+wait 500
+tapkey w10
+wait 500
+tapkey w11
+wait 900
+# by itself: tapped, after one bar it lands
+tapkey w13
+wait 60
+tapkey w3
+wait 400
+expect gest 4
+shot d_sam.png
+wait 3400
+expect gest 0
+expect gdone 8
+tapkey w0
+wait 500
+expect drop 1
+wait 4500
+expect drop 0
+expect gdone 8
+# tapped again it lands at once
+tapkey w15
+wait 60
+tapkey w4
+wait 800
+expect gest 5
+tapkey w4
+wait 700
+expect gest 0
+tapkey w12
+# OCT: over to the pads and back
+tap OCT-
+wait 60
+expect bank 0
+tap OCT+
+wait 60
+expect bank 1
+tap FX
+wait 60
+expect mode 0
+# over another page, FX held
+press FX
+wait 100
+tap OCT+
+wait 60
+key w5 down
+wait 900
+expect gest 6
+key w5 up
+wait 600
+expect gest 0
+release FX
+wait 60
+expect mode 0
+# leaving the page with a finger on the key lets it land; stopped, nothing goes on
+press FX
+wait 100
+key w1 down
+wait 700
+expect gest 2
+release FX
+wait 700
+expect gest 0
+key w1 up
+press FX
+wait 100
+key w6 down
+wait 500
+tap PLAY
+wait 200
+expect gest 0
+expect playing 0
+key w6 up
+release FX

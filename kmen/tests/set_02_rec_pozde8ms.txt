@@ -1,0 +1,23 @@
+# 150 BPM, step 8 sounds 722 ms after 'tap PLAY'; the key falls at 730. Expected: written on step 8
+wait 2500
+press SEQ
+wait 40
+tapkey b10
+wait 460
+release SEQ
+wait 100
+turn SELECT -5
+wait 3000
+tapkey b1
+tap REC
+wait 100
+tap PLAY
+wait 730
+key w4 down
+wait 25
+expect hits1 1
+key w4 up
+wait 300
+expect vel7 0
+expect vel8 2
+expect vel9 0

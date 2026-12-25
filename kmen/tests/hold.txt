@@ -1,0 +1,54 @@
+# a key held on the sound's page plays it, keeps the page and moves its inhabitant
+wait 1200
+press SEL
+tapkey w1
+release SEL
+wait 40
+turn PRESET 1
+wait 500
+shot h0.png
+expect snd1 1
+key w0 down
+wait 300
+shot h1.png
+wait 350
+shot h2.png
+wait 350
+shot h3.png
+wait 1200
+shot h4.png
+expect on0 1
+wav held.wav
+wait 1500
+wavstop
+expect peak_db_min -30
+key w0 up
+wait 400
+expect on0 1
+wait 1600
+press SEL
+tapkey w4
+release SEL
+turn PRESET 3
+key w2 down
+wait 700
+shot h5.png
+key w2 up
+wait 3000
+tap ARP
+tap ARP
+tap ARP
+turn K1 -9
+wait 60
+key w0 down
+key w3 down
+wait 900
+shot h6.png
+key w0 up
+key w3 up
+wait 3000
+tap HOME
+tap PLAY
+wait 9000
+wait 12500
+shot h7.png

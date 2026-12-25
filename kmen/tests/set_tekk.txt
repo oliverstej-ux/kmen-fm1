@@ -1,0 +1,59 @@
+# the kick's other four: on its FX page with OCT, and under SEL; kept with the project
+wait 4200
+turn PRESET 1
+wait 46
+wait 100
+tap FX
+wait 100
+expect mode 9
+expect krow 0
+tap OCT+
+wait 60
+expect krow 1
+expect scene 0
+turn K1 10
+wait 190
+turn K2 12
+wait 222
+turn K3 20
+wait 350
+turn K4 10
+wait 190
+wait 100
+expect kbend 10
+expect kbx0 48
+expect kbx1 40
+expect kbx2 40
+shot tekk.png
+tap OCT-
+wait 60
+expect krow 0
+turn K1 5
+wait 110
+expect kfx0 10
+tap PLAY
+wait 1200
+tap HOME
+wait 60
+press SEL
+wait 60
+turn K1 1
+wait 46
+tap OCT+
+wait 60
+expect krow 1
+turn K1 -3
+wait 78
+wait 60
+shot tekk2.png
+expect kbend 7
+release SEL
+wait 60
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 4500
+expect kbend 7
+expect kbx1 40
+expect kfx0 12

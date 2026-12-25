@@ -1,0 +1,39 @@
+# the row of names on LIVE: ALGORITHM walks it, the knobs are the lit track's, a track put out does not take them along
+wait 1500
+tap PLAY
+wait 600
+expect mode 0
+expect sel 0
+turn ALGO 5
+wait 60
+expect mode 0
+expect sel 5
+turn K1 4
+wait 60
+expect mode 0
+turn ALGO -5
+wait 60
+expect sel 0
+tapkey w0
+wait 60
+expect sel 0
+tapkey w0
+wait 60
+expect sel 0
+tapkey w1
+wait 60
+tapkey w1
+wait 60
+expect sel 0
+turn ALGO 1
+wait 60
+expect sel 1
+tap HOME
+wait 200
+tap HOME
+wait 200
+expect mode 0
+turn PRESET 1
+wait 200
+expect mode 7
+expect sel 1

@@ -1,0 +1,102 @@
+# what a drop lands in: chosen with the black keys on the DROPS page, there with the very landing, and SAVE held takes it back
+wait 4000
+tap PLAY
+wait 1000
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+expect bank 1
+expect after 0
+tapkey b1
+wait 60
+expect after 1
+shot po_kick.png
+key w2 down
+wait 2500
+key w2 up
+wait 600
+expect gdone 1
+expect kicksnd >-1
+expect pend 0
+tapkey b6
+key w4 down
+wait 2000
+key w4 up
+wait 600
+expect gdone 2
+expect halfbars >1
+wait 7000
+expect halfbars 0
+tapkey b7
+key w7 down
+wait 1500
+key w7 up
+wait 600
+expect bare 1
+wait 20000
+expect bare 0
+tapkey b8
+expect bpm 155
+key w1 down
+wait 3400
+key w1 up
+wait 700
+expect bpm 161
+tapkey b5
+expect scene 0
+key w0 down
+wait 3000
+expect drop 1
+key w0 up
+wait 2200
+expect drop 0
+expect scene 1
+wait 200
+expect scene 1
+tapkey b4
+key w3 down
+wait 2500
+key w3 up
+wait 600
+press SAVE
+wait 700
+release SAVE
+wait 100
+# the radio: says its line; with SEL before every drop, and the landing cuts it off
+tapkey b0
+tap HOME
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+tapkey b9
+wait 300
+expect vox 1
+shot po_vox.png
+wait 6000
+expect vox 0
+press SEL
+tapkey b9
+release SEL
+wait 60
+key w2 down
+wait 900
+expect vox 1
+key w2 up
+wait 600
+expect vox 0
+# called off by STOP: nothing is left waiting
+tapkey b1
+key w2 down
+wait 500
+tap PLAY
+wait 200
+key w2 up
+expect pend 0
+expect vox 0

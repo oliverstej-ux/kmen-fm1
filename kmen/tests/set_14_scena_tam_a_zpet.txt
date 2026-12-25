@@ -1,0 +1,25 @@
+# LIVE: bass muted by hand, scene B and back to A. 17 bars later: is it still muted?
+wait 2500
+# (nothing plays: a tap only lets the track be heard, held it falls silent)
+tapkey w1
+wait 50
+expect on1 1
+key w1 down
+wait 500
+key w1 up
+key w3 down
+wait 500
+key w3 up
+wait 50
+expect on1 0
+tap OCT+
+wait 100
+tap OCT-
+wait 100
+expect scene 0
+expect on1 0
+expect on3 0
+tap PLAY
+wait 26000
+expect on1 0
+expect on3 0

@@ -1,0 +1,17 @@
+# left alone, it changes by itself: 40 bars on LIVE, then the autopilot
+wait 600
+tap PLAY
+wait 1000
+wav evolve.wav
+# (it changes, but a drop is the player's: none by itself)
+wait 88000
+wavstop
+expect landed 0
+press PLAY
+wait 600
+release PLAY
+wait 60
+expect evolve 3
+expect playing 1
+wait 110000
+expect landed >0

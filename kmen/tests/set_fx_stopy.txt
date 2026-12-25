@@ -1,0 +1,49 @@
+# the effects of a track: only the kick's four on the kick, one of eight on the others; FX again the whole sound; kept with the project
+wait 2500
+press SEL
+tapkey w0
+release SEL
+tap FX
+wait 60
+expect mode 9
+turn K1 10
+turn K2 20
+turn K4 5
+wait 60
+expect kfx0 20
+expect kfx1 40
+expect kfx3 10
+expect fp3 0
+tapkey w3
+wait 60
+expect insel 4
+tapkey w3
+wait 60
+expect insel 0
+turn ALGO 5
+wait 60
+expect mode 9
+expect sel 5
+tapkey w6
+wait 60
+expect insel 7
+turn K2 -10
+wait 60
+expect kfx1 40
+tap FX
+wait 60
+expect mode 4
+tap FX
+wait 60
+expect mode 5
+tap FX
+wait 60
+expect bank 1
+tap FX
+wait 60
+expect mode 0
+wait 9000
+reboot
+wait 2500
+expect kfx0 20
+expect kfx3 10

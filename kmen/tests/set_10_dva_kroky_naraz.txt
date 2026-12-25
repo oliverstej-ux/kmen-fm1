@@ -1,0 +1,17 @@
+# two lit steps pressed off with overlapping fingers: both must go
+wait 2500
+tap SEQ
+tapkey b0
+wait 50
+expect vel0 2
+expect vel4 2
+key w0 down
+wait 30
+key w4 down
+wait 40
+key w0 up
+wait 30
+key w4 up
+wait 50
+expect vel0 0
+expect vel4 0

@@ -1,0 +1,166 @@
+# the tale: it comes by itself when nobody touches anything for a minute, goes at the first touch, and leaves the chosen picture as it was
+wait 4200
+expect pict 17
+tap PLAY
+wait 55000
+
+wait 8000
+shot p1.png
+wait 20000
+shot p2.png
+tap HOME
+wait 100
+expect pict 17
+expect mode 0
+# every scene of the new one (1.05), its seams and the way round, large
+press SEL
+wait 40
+tap FX
+wait 40
+tap FX
+wait 40
+tap FX
+wait 40
+tap FX
+release SEL
+wait 200
+expect pict 20
+expect tale0 >-1
+wait 120
+expect tale20 >-1
+wait 120
+expect tale45 >-1
+wait 120
+expect tale90 >-1
+wait 120
+expect tale170 >-1
+wait 120
+expect tale240 >-1
+wait 120
+expect tale280 >-1
+wait 120
+expect tale300 >-1
+wait 120
+expect tale360 >-1
+wait 120
+expect tale445 >-1
+wait 120
+expect tale464 >-1
+wait 120
+expect tale472 >-1
+wait 120
+expect tale520 >-1
+wait 120
+expect tale560 >-1
+wait 120
+expect tale589 >-1
+wait 120
+expect tale601 >-1
+wait 120
+expect tale650 >-1
+wait 120
+expect tale710 >-1
+wait 120
+expect tale750 >-1
+wait 120
+expect tale798 >-1
+wait 120
+expect tale812 >-1
+wait 60
+expect tale835 >-1
+wait 60
+expect tale851 >-1
+wait 60
+expect tale862 >-1
+wait 60
+expect tale874 >-1
+wait 120
+expect tale840 >-1
+wait 120
+expect tale880 >-1
+wait 120
+expect tale914 >-1
+wait 60
+expect tale916 >-1
+wait 120
+expect tale901 >-1
+wait 120
+expect tale930 >-1
+wait 120
+expect tale1000 >-1
+wait 120
+expect tale1100 >-1
+wait 120
+expect tale1145 >-1
+wait 120
+expect tale1170 >-1
+wait 120
+expect tale1219 >-1
+wait 120
+expect tale1221 >-1
+wait 120
+expect tale1250 >-1
+wait 120
+expect tale1261 >-1
+wait 120
+expect tale1290 >-1
+wait 120
+expect tale1320 >-1
+wait 120
+expect tale1380 >-1
+wait 120
+expect tale1460 >-1
+wait 120
+expect tale1500 >-1
+wait 120
+expect tale1540 >-1
+wait 120
+expect tale1597 >-1
+wait 120
+# the chapters between the sun and the seed
+expect tale2170 >-1
+wait 90
+expect tale2210 >-1
+wait 90
+expect tale2320 >-1
+wait 90
+expect tale2405 >-1
+wait 90
+expect tale2450 >-1
+wait 90
+expect tale2508 >-1
+wait 90
+expect tale2525 >-1
+wait 90
+expect tale2560 >-1
+wait 90
+expect tale2640 >-1
+wait 90
+expect tale2675 >-1
+wait 90
+expect tale2700 >-1
+wait 90
+expect tale2760 >-1
+wait 90
+expect tale2830 >-1
+wait 90
+expect tale2870 >-1
+wait 90
+expect tale2910 >-1
+wait 90
+expect tale2970 >-1
+wait 90
+expect tale3006 >-1
+wait 90
+expect tale3025 >-1
+wait 90
+expect tale3045 >-1
+wait 90
+expect tale3090 >-1
+wait 90
+expect tale3150 >-1
+wait 90
+expect tale3210 >-1
+wait 90
+expect listlost 0
+expect listlost 0

@@ -1,0 +1,111 @@
+# the loops: key by key while nothing plays, live over it, knobs recorded, called in time, undone, kept with the project
+wait 2500
+tap ARP
+wait 60
+tap ARP
+wait 60
+expect mode 8
+tapkey b1
+expect sel 5
+tapkey w0
+wait 40
+expect pat5 16
+tap REC
+wait 40
+tapkey w0
+tapkey w2
+tapkey b0
+tapkey w4
+wait 40
+expect lpvel0_0 2
+expect lpnote0_1 2
+expect lpvel0_2 0
+expect lpnote0_3 4
+tapkey b1
+wait 40
+expect lpvel0_3 0
+tapkey w4
+wait 100
+shot step.png
+tap REC
+wait 40
+# SAVE held: the whole take is gone, and again: back
+press SAVE
+wait 600
+release SAVE
+wait 100
+expect lpvel0_0 0
+press SAVE
+wait 600
+release SAVE
+wait 100
+expect lpvel0_0 2
+# it plays in the first of four bars only
+tap PLAY
+wait 1300
+expect hits5 >5
+wait 200
+shot play.png
+wait 1500
+tap REC
+wait 40
+turn K1 10
+wait 600
+turn K1 -20
+wait 700
+tapkey w7
+wait 1800
+shot rec.png
+expect lpv5 >0
+tap REC
+wait 7000
+expect lpv5 >0
+# another loop, empty: silence from the next beat, then the dice
+tapkey w1
+wait 600
+expect pat5 17
+key w15 down
+wait 40
+key w15 up
+wait 60
+expect lpvel1_0 >-1
+wait 1500
+shot dice.png
+# one bar held goes round alone
+key w9 down
+wait 3500
+key w9 up
+# a new groove leaves the melody alone
+tap ENV
+wait 1200
+expect pat5 17
+tap PLAY
+wait 200
+tapkey w0
+wait 900
+expect pat5 16
+# through the window on STEPS: bar two, step one
+tap SEQ
+wait 100
+expect mode 1
+expect vel0 2
+tap OCT+
+wait 60
+tapkey w0
+wait 60
+expect lpvel0_16 2
+expect pat5 16
+key w0 down
+wait 40
+turn K4 3
+wait 40
+key w0 up
+wait 60
+expect lpnote0_16 3
+shot window.png
+wait 9000
+reboot
+wait 4500
+expect lpvel0_16 2
+expect lpnote0_16 3
+expect pat5 16

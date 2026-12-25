@@ -1,0 +1,29 @@
+wait 1200
+press SEL
+tapkey w0
+release SEL
+wait 40
+turn PRESET 11
+wait 500
+key w0 down
+wait 200
+shot s0.png
+wait 400
+shot s1.png
+wait 400
+shot s2.png
+key w0 up
+wait 3000
+press SEL
+tapkey w2
+release SEL
+wait 40
+turn PRESET 5
+wait 500
+key w0 down
+wait 200
+shot s3.png
+wait 330
+shot s4.png
+wait 330
+shot s5.png

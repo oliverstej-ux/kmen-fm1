@@ -1,0 +1,435 @@
+wait 1200
+press SEL
+wait 20
+tapkey w0
+wait 20
+release SEL
+wait 30
+turn PRESET -1
+turn PRESET 1
+turn PRESET 1
+wait 75
+shot g0_00.png
+turn PRESET 1
+wait 75
+shot g0_01.png
+turn PRESET 1
+wait 75
+shot g0_02.png
+turn PRESET 1
+wait 75
+shot g0_03.png
+turn PRESET 1
+wait 75
+shot g0_04.png
+turn PRESET 1
+wait 75
+shot g0_05.png
+turn PRESET 1
+wait 75
+shot g0_06.png
+turn PRESET 1
+wait 75
+shot g0_07.png
+turn PRESET 1
+wait 75
+shot g0_08.png
+turn PRESET 1
+wait 75
+shot g0_09.png
+turn PRESET 1
+wait 75
+shot g0_10.png
+turn PRESET 1
+wait 75
+shot g0_11.png
+turn PRESET 1
+wait 75
+shot g0_12.png
+turn PRESET 1
+wait 75
+shot g0_13.png
+turn PRESET 1
+wait 75
+shot g0_14.png
+turn PRESET 1
+wait 75
+shot g0_15.png
+press SEL
+wait 20
+tapkey w1
+wait 20
+release SEL
+wait 30
+turn PRESET 1
+wait 75
+shot g1_00.png
+turn PRESET 1
+wait 75
+shot g1_01.png
+turn PRESET 1
+wait 75
+shot g1_02.png
+turn PRESET 1
+wait 75
+shot g1_03.png
+turn PRESET 1
+wait 75
+shot g1_04.png
+turn PRESET 1
+wait 75
+shot g1_05.png
+turn PRESET 1
+wait 75
+shot g1_06.png
+turn PRESET 1
+wait 75
+shot g1_07.png
+turn PRESET 1
+wait 75
+shot g1_08.png
+turn PRESET 1
+wait 75
+shot g1_09.png
+turn PRESET 1
+wait 75
+shot g1_10.png
+turn PRESET 1
+wait 75
+shot g1_11.png
+turn PRESET 1
+wait 75
+shot g1_12.png
+turn PRESET 1
+wait 75
+shot g1_13.png
+turn PRESET 1
+wait 75
+shot g1_14.png
+turn PRESET 1
+wait 75
+shot g1_15.png
+press SEL
+wait 20
+tapkey w2
+wait 20
+release SEL
+wait 30
+turn PRESET 1
+wait 75
+shot g2_00.png
+turn PRESET 1
+wait 75
+shot g2_01.png
+turn PRESET 1
+wait 75
+shot g2_02.png
+turn PRESET 1
+wait 75
+shot g2_03.png
+turn PRESET 1
+wait 75
+shot g2_04.png
+turn PRESET 1
+wait 75
+shot g2_05.png
+turn PRESET 1
+wait 75
+shot g2_06.png
+turn PRESET 1
+wait 75
+shot g2_07.png
+turn PRESET 1
+wait 75
+shot g2_08.png
+turn PRESET 1
+wait 75
+shot g2_09.png
+turn PRESET 1
+wait 75
+shot g2_10.png
+turn PRESET 1
+wait 75
+shot g2_11.png
+turn PRESET 1
+wait 75
+shot g2_12.png
+turn PRESET 1
+wait 75
+shot g2_13.png
+turn PRESET 1
+wait 75
+shot g2_14.png
+turn PRESET 1
+wait 75
+shot g2_15.png
+press SEL
+wait 20
+tapkey w3
+wait 20
+release SEL
+wait 30
+turn PRESET 1
+wait 75
+shot g3_00.png
+turn PRESET 1
+wait 75
+shot g3_01.png
+turn PRESET 1
+wait 75
+shot g3_02.png
+turn PRESET 1
+wait 75
+shot g3_03.png
+turn PRESET 1
+wait 75
+shot g3_04.png
+turn PRESET 1
+wait 75
+shot g3_05.png
+turn PRESET 1
+wait 75
+shot g3_06.png
+turn PRESET 1
+wait 75
+shot g3_07.png
+turn PRESET 1
+wait 75
+shot g3_08.png
+turn PRESET 1
+wait 75
+shot g3_09.png
+turn PRESET 1
+wait 75
+shot g3_10.png
+turn PRESET 1
+wait 75
+shot g3_11.png
+turn PRESET 1
+wait 75
+shot g3_12.png
+turn PRESET 1
+wait 75
+shot g3_13.png
+turn PRESET 1
+wait 75
+shot g3_14.png
+turn PRESET 1
+wait 75
+shot g3_15.png
+press SEL
+wait 20
+tapkey w4
+wait 20
+release SEL
+wait 30
+turn PRESET 1
+wait 75
+shot g4_00.png
+turn PRESET 1
+wait 75
+shot g4_01.png
+turn PRESET 1
+wait 75
+shot g4_02.png
+turn PRESET 1
+wait 75
+shot g4_03.png
+turn PRESET 1
+wait 75
+shot g4_04.png
+turn PRESET 1
+wait 75
+shot g4_05.png
+turn PRESET 1
+wait 75
+shot g4_06.png
+turn PRESET 1
+wait 75
+shot g4_07.png
+turn PRESET 1
+wait 75
+shot g4_08.png
+turn PRESET 1
+wait 75
+shot g4_09.png
+turn PRESET 1
+wait 75
+shot g4_10.png
+turn PRESET 1
+wait 75
+shot g4_11.png
+turn PRESET 1
+wait 75
+shot g4_12.png
+turn PRESET 1
+wait 75
+shot g4_13.png
+turn PRESET 1
+wait 75
+shot g4_14.png
+turn PRESET 1
+wait 75
+shot g4_15.png
+press SEL
+wait 20
+tapkey w5
+wait 20
+release SEL
+wait 30
+turn PRESET 1
+wait 75
+shot g5_00.png
+turn PRESET 1
+wait 75
+shot g5_01.png
+turn PRESET 1
+wait 75
+shot g5_02.png
+turn PRESET 1
+wait 75
+shot g5_03.png
+turn PRESET 1
+wait 75
+shot g5_04.png
+turn PRESET 1
+wait 75
+shot g5_05.png
+turn PRESET 1
+wait 75
+shot g5_06.png
+turn PRESET 1
+wait 75
+shot g5_07.png
+turn PRESET 1
+wait 75
+shot g5_08.png
+turn PRESET 1
+wait 75
+shot g5_09.png
+turn PRESET 1
+wait 75
+shot g5_10.png
+turn PRESET 1
+wait 75
+shot g5_11.png
+turn PRESET 1
+wait 75
+shot g5_12.png
+turn PRESET 1
+wait 75
+shot g5_13.png
+turn PRESET 1
+wait 75
+shot g5_14.png
+turn PRESET 1
+wait 75
+shot g5_15.png
+press SEL
+wait 20
+tapkey w6
+wait 20
+release SEL
+wait 30
+turn PRESET 1
+wait 75
+shot g6_00.png
+turn PRESET 1
+wait 75
+shot g6_01.png
+turn PRESET 1
+wait 75
+shot g6_02.png
+turn PRESET 1
+wait 75
+shot g6_03.png
+turn PRESET 1
+wait 75
+shot g6_04.png
+turn PRESET 1
+wait 75
+shot g6_05.png
+turn PRESET 1
+wait 75
+shot g6_06.png
+turn PRESET 1
+wait 75
+shot g6_07.png
+turn PRESET 1
+wait 75
+shot g6_08.png
+turn PRESET 1
+wait 75
+shot g6_09.png
+turn PRESET 1
+wait 75
+shot g6_10.png
+turn PRESET 1
+wait 75
+shot g6_11.png
+turn PRESET 1
+wait 75
+shot g6_12.png
+turn PRESET 1
+wait 75
+shot g6_13.png
+turn PRESET 1
+wait 75
+shot g6_14.png
+turn PRESET 1
+wait 75
+shot g6_15.png
+press SEL
+wait 20
+tapkey w7
+wait 20
+release SEL
+wait 30
+turn PRESET 1
+wait 75
+shot g7_00.png
+turn PRESET 1
+wait 75
+shot g7_01.png
+turn PRESET 1
+wait 75
+shot g7_02.png
+turn PRESET 1
+wait 75
+shot g7_03.png
+turn PRESET 1
+wait 75
+shot g7_04.png
+turn PRESET 1
+wait 75
+shot g7_05.png
+turn PRESET 1
+wait 75
+shot g7_06.png
+turn PRESET 1
+wait 75
+shot g7_07.png
+turn PRESET 1
+wait 75
+shot g7_08.png
+turn PRESET 1
+wait 75
+shot g7_09.png
+turn PRESET 1
+wait 75
+shot g7_10.png
+turn PRESET 1
+wait 75
+shot g7_11.png
+turn PRESET 1
+wait 75
+shot g7_12.png
+turn PRESET 1
+wait 75
+shot g7_13.png
+turn PRESET 1
+wait 75
+shot g7_14.png
+turn PRESET 1
+wait 75
+shot g7_15.png

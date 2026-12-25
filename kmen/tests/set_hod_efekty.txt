@@ -1,0 +1,52 @@
+# on the pages of the effects a die throws effects and not a note: all, those that sing, drums, this track, one by a white key; SAVE held: as it was
+wait 4200
+tap PLAY
+wait 2500
+expect playing 1
+tap FX
+wait 300
+shot fx0.png
+press ENV
+wait 400
+shot fxdrzi.png
+release ENV
+wait 100
+tap HOME
+wait 200
+tap FX
+wait 300
+tap ENV
+wait 300
+expect thrown 255
+expect drsame 0
+shot fxhod.png
+wait 3000
+expect thrown -1
+press SAVE
+wait 900
+release SAVE
+wait 200
+expect drsame 1
+tap LFO
+wait 200
+expect thrown 226
+tap EDIT
+wait 200
+expect thrown 29
+tap GLO
+wait 200
+expect thrown 1
+press GLO
+wait 300
+tapkey w5
+wait 100
+release GLO
+wait 200
+expect thrown 32
+expect drsame 0
+shot fxjedna.png
+tap HOME
+wait 200
+tap ENV
+wait 300
+shot groove.png

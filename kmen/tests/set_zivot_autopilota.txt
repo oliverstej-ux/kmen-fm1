@@ -1,0 +1,38 @@
+# LIFE for the autopilot: only while it is on, only where the player left it still, and nothing of it stays
+wait 4200
+tap PLAY
+wait 60
+press SEL
+wait 40
+tapkey w1
+wait 40
+release SEL
+wait 200
+turn SELECT 10
+wait 60
+expect life1 40
+tap HOME
+wait 200
+wait 14000
+expect aplife 0
+expect setev3 0
+wait 15000
+expect evolve 3
+expect aplife >0
+expect playing 1
+wait 15000
+expect aplife >0
+expect aplife0 0
+expect aplife1 0
+expect life1 40
+expect life2 0
+expect life3 0
+expect life4 0
+expect life5 0
+expect life6 0
+expect life7 0
+expect setev0 0
+wait 100
+expect aplife 0
+expect life1 40
+expect movers 1

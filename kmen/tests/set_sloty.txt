@@ -1,0 +1,32 @@
+wait 2500
+press SAVE
+wait 50
+tapkey w0
+wait 50
+release SAVE
+wait 200
+expect slot 1
+expect mode 6
+tap HOME
+turn SELECT 5
+wait 100
+press SAVE
+wait 50
+tapkey w1
+wait 50
+release SAVE
+wait 200
+expect slot 2
+expect bpm 160
+key w0 down
+wait 1000
+key w0 up
+wait 300
+expect slot 1
+expect bpm 155
+key w1 down
+wait 1700
+key w1 up
+wait 200
+expect slot 2
+expect bpm 155

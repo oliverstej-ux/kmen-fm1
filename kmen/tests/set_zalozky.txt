@@ -1,0 +1,52 @@
+# SEL + a track's number: its page from anywhere, again: its next tab; a kick has three, a melody five, its own effects last
+wait 2500
+tap PLAY
+wait 600
+expect mode 0
+press SEL
+tapkey w6
+expect sel 6
+expect mode 7
+tapkey w6
+expect mode 1
+tapkey w6
+expect mode 2
+expect onkeys 0
+tapkey w6
+expect mode 8
+tapkey w6
+expect mode 2
+expect onkeys 1
+tapkey w0
+expect sel 0
+expect mode 7
+tapkey w0
+expect mode 1
+tapkey w0
+expect mode 9
+tapkey w6
+expect sel 6
+expect mode 9
+tapkey w0
+tapkey w0
+expect mode 7
+release SEL
+# SEQ from the sound's page and back there; HOME is home
+tap SEQ
+wait 60
+expect mode 1
+tap SEQ
+wait 60
+expect mode 7
+tap HOME
+wait 60
+expect mode 0
+tap SEQ
+wait 60
+tap SEQ
+wait 60
+expect mode 0
+# all the clicks of a quick turn count
+turn ALGO 3
+wait 60
+expect sel 3

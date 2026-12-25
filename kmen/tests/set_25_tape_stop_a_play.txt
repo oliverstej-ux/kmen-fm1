@@ -1,0 +1,12 @@
+# end of the set: tape stop held to silence, PLAY = stop, then the key is let go
+wait 2500
+tap PLAY
+wait 12000
+wav a.wav
+key b7 down
+wait 1000
+tap PLAY
+wait 300
+key b7 up
+wait 3000
+wavstop

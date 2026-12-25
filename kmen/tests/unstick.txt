@@ -1,0 +1,61 @@
+# whatever colours the sound, HOME on LIVE takes it off; and it does not come back
+wait 1200
+tap PLAY
+wait 300
+tap FX
+wait 100
+turn K1 9
+turn K2 30
+turn K3 5
+turn K4 5
+wait 60
+expect fp1 >50
+expect colour 1
+tap HOME
+wait 60
+expect mode 0
+expect colour 1
+shot 1.png
+tap HOME
+wait 60
+expect mode 0
+expect colour 0
+expect fp1 0
+expect fp0 50
+press HOME
+wait 900
+release HOME
+wait 60
+expect mode 3
+tap HOME
+# with FX held the knobs are the same ones
+press FX
+turn K2 20
+release FX
+wait 60
+expect colour 1
+tap HOME
+wait 60
+expect colour 0
+# never across a power-off
+tap FX
+turn K2 30
+tap HOME
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 1500
+expect colour 0
+expect fp1 0
+# nor out of a saved slot
+tap FX
+turn K2 30
+tap SAVE
+wait 300
+tapkey w9
+wait 100
+expect slot 10
+tapkey w9
+wait 100
+expect colour 0

@@ -1,0 +1,95 @@
+# HOME is the main page, from everywhere and however often; the settings are HOME held for 0.8 s
+wait 600
+expect mode 0
+tap HOME
+wait 60
+expect mode 0
+tap HOME
+wait 60
+expect mode 0
+press HOME
+wait 900
+release HOME
+wait 60
+expect mode 3
+turn PRESET 1
+wait 60
+expect theme 1
+turn PRESET -1
+wait 60
+tap HOME
+wait 60
+expect mode 0
+expect theme 0
+# from a track's page, from the loops, from the slots
+turn PRESET 1
+wait 60
+expect mode 7
+tap HOME
+wait 60
+expect mode 0
+tap ARP
+tap ARP
+wait 60
+expect mode 8
+tap HOME
+wait 60
+expect mode 0
+tap SAVE
+wait 60
+expect mode 6
+tap HOME
+wait 60
+expect mode 0
+# the settings opened while an arpeggio is left on: it plays on; opened again they close
+tap ARP
+tap SEL
+tapkey w2
+wait 60
+expect arpkeys 4
+press HOME
+wait 900
+release HOME
+wait 60
+expect mode 3
+expect arpkeys 4
+press HOME
+wait 900
+release HOME
+wait 60
+expect mode 0
+expect arpkeys 4
+# HOME held opens the settings and stops nothing, not even effects left on; SEL + HOME: all still, again: it goes on
+press SEL
+turn SELECT 5
+release SEL
+wait 60
+press HOME
+wait 500
+expect mode 0
+wait 400
+expect mode 3
+release HOME
+wait 60
+expect mode 3
+expect trip 20
+tap HOME
+wait 60
+expect mode 0
+expect trip 20
+press SEL
+tap HOME
+release SEL
+wait 60
+expect mode 0
+expect trip 0
+press SEL
+tap HOME
+release SEL
+wait 60
+expect trip 20
+# tapped on the main page it still cleans the sound
+tap HOME
+wait 60
+expect trip 0
+expect mode 0

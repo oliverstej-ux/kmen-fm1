@@ -1,0 +1,13 @@
+# STEPS: hold a lit step, turn K2 (STRIKES). The step must not vanish: hard, struck four times
+wait 2500
+tap SEQ
+tapkey b0
+wait 40
+expect vel4 2
+key w4 down
+wait 60
+turn K2 3
+wait 60
+key w4 up
+wait 60
+expect vel4 26

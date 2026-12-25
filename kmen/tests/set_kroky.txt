@@ -1,0 +1,89 @@
+# a step held: K2 strikes it again within its length, K3 says when it sounds; both outlive K1 and the save
+wait 1500
+press SEQ
+wait 40
+tapkey b10
+wait 660
+release SEQ
+wait 100
+tapkey b3
+wait 40
+expect sel 3
+key w0 down
+wait 40
+turn K2 3
+wait 60
+shot step_held.png
+key w0 up
+wait 60
+expect vel0 26
+expect hits3 0
+tap PLAY
+wait 1000
+expect hits3 4
+wait 1548
+expect hits3 8
+tap PLAY
+wait 300
+# only every second time round
+key w0 down
+wait 40
+turn K3 5
+wait 40
+turn K1 -1
+wait 60
+key w0 up
+wait 60
+expect vel0 185
+tap PLAY
+wait 1000
+expect hits3 8
+wait 1548
+expect hits3 12
+wait 1548
+expect hits3 12
+wait 1548
+expect hits3 16
+tap PLAY
+wait 3000
+# a dice step sounds now and then, not never and not always
+key w0 down
+wait 40
+turn K3 -3
+turn K2 -3
+wait 60
+key w0 up
+wait 60
+expect vel0 65
+tap PLAY
+wait 24700
+expect hits3 >17
+expect hits3 <32
+tap PLAY
+wait 6000
+reboot
+# (the simulator's restart keeps the page)
+wait 4500
+expect mode 1
+tapkey b3
+wait 60
+expect vel0 65
+key w0 down
+wait 60
+turn K2 2
+wait 40
+key w0 up
+key w4 down
+wait 40
+turn K2 1
+wait 40
+key w4 up
+key w8 down
+wait 40
+turn K2 3
+turn K3 3
+wait 40
+expect vel4 10
+wait 1500
+shot steps.png
+key w8 up

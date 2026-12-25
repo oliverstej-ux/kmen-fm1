@@ -1,0 +1,32 @@
+# the autopilot leaves alone what the player has set, and switched off, SAVE held brings back what was before it
+wait 4200
+tap PLAY
+wait 300
+press SEL
+tapkey w0
+release SEL
+wait 100
+turn PRESET 3
+wait 2500
+expect snd0 4
+tap HOME
+wait 200
+turn SELECT 12
+wait 200
+press PLAY
+wait 600
+release PLAY
+wait 100
+expect evolve 3
+wait 110000
+expect snd0 4
+press PLAY
+wait 600
+release PLAY
+wait 100
+expect evolve 0
+press SAVE
+wait 900
+release SAVE
+wait 2500
+expect snd0 4

@@ -1,0 +1,61 @@
+# MUTATE: SEL + PRESETS on the lit track, kept with the project, gone with a tap of SEL on the sound's page; the kick's second row under SEL
+wait 1500
+tap PLAY
+wait 400
+press SEL
+turn PRESET 10
+turn K1 6
+turn K2 5
+release SEL
+wait 60
+expect mode 0
+expect mut0 40
+expect kfx0 12
+expect kfx1 10
+expect kb0.0 50
+turn ALGO 5
+press SEL
+turn PRESET 25
+release SEL
+wait 60
+expect mut5 100
+wait 4000
+turn PRESET 1
+turn PRESET -1
+wait 100
+expect mode 7
+tap SEL
+wait 60
+expect mut5 0
+expect mut0 40
+tap SEL
+wait 60
+expect mut5 100
+tap PLAY
+wait 9000
+reboot
+wait 3000
+expect mut0 40
+expect mut5 100
+# the way to a melody: a track, ARP, knob 1
+tap PLAY
+wait 100
+tap HOME
+wait 60
+expect mode 0
+expect sel 5
+tap ARP
+wait 60
+expect mode 2
+tap ARP
+wait 60
+expect mode 8
+turn K1 1
+wait 60
+expect motif0 >0
+tap ARP
+wait 60
+expect mode 2
+tap ARP
+wait 60
+expect mode 0

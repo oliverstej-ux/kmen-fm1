@@ -1,0 +1,105 @@
+# SEL + knobs: four more of the lit track. LOW, MID, HIGH, LEVEL; the kick: OCT, its third set; kept in a slot, gone with a new one, back with undo
+wait 4200
+tap PLAY
+wait 600
+press SEL
+wait 30
+tapkey w5
+wait 30
+release SEL
+wait 60
+expect sel 5
+press SEL
+wait 40
+turn K1 -30
+turn K3 5
+turn K4 -4
+wait 40
+release SEL
+wait 60
+expect eq5.0 -50
+expect eq5.1 0
+expect eq5.2 10
+expect eq5.3 -8
+expect kb5.0 50
+expect mv5.0 0
+shot pasma.png
+press SEL
+wait 30
+tapkey w0
+wait 30
+release SEL
+wait 60
+press SEL
+wait 40
+tap OCT+
+wait 40
+tap OCT+
+wait 40
+expect krow 2
+turn K2 -10
+wait 40
+shot pasma_kick.png
+release SEL
+wait 60
+expect eq0.1 -20
+expect kfx1 0
+press SAVE
+wait 100
+tapkey w3
+wait 100
+release SAVE
+wait 300
+tap HOME
+wait 100
+expect mode 0
+press SEL
+wait 40
+turn K2 10
+wait 40
+release SEL
+wait 60
+expect eq0.1 0
+press SAVE
+wait 100
+tapkey w3
+wait 100
+release SAVE
+wait 400
+expect eq0.1 -20
+expect eq5.0 -50
+expect eq5.3 -8
+press SAVE
+wait 700
+release SAVE
+wait 200
+expect eq0.1 0
+reboot
+wait 4000
+expect eq5.0 -50
+expect eq5.2 10
+tap HOME
+wait 100
+expect mode 0
+# on the effects of a track: it moves by itself
+press SEL
+wait 30
+tapkey w5
+wait 30
+release SEL
+wait 60
+turn PRESET 1
+turn PRESET -1
+wait 60
+tap FX
+wait 60
+press SEL
+wait 40
+turn K1 6
+turn K4 5
+wait 40
+release SEL
+wait 60
+expect mv5.0 30
+expect gl5 10
+expect eq5.0 -50

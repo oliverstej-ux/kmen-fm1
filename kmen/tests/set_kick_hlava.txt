@@ -1,0 +1,78 @@
+# the kick's fourth row: HEAD, FALL, GROWL, WEIGHT; one OCT to the left of the first; taken back by SEL, kept on the shelf, kept with the project
+wait 4200
+turn PRESET 1
+wait 60
+turn PRESET -1
+wait 100
+tap FX
+wait 100
+expect mode 9
+expect krow 0
+tap OCT-
+wait 60
+expect krow 3
+turn K1 5
+turn K2 10
+turn K3 -8
+turn K4 40
+wait 100
+expect kshp0 5
+expect kshp1 20
+expect kshp2 -16
+expect kshp3 50
+turn K1 60
+wait 60
+expect kshp0 24
+turn K1 -19
+wait 60
+expect kshp0 5
+tap OCT+
+wait 60
+expect krow 0
+expect kfx0 0
+# the sound's page: SEL tapped, as it was made; again, as the player had it
+press SEL
+tapkey w0
+release SEL
+wait 60
+expect mode 7
+tap SEL
+wait 60
+expect kshp0 0
+expect kshp3 0
+tap SEL
+wait 60
+expect kshp0 5
+expect kshp2 -16
+# on the shelf, and back over a kick made anew
+tap SAVE
+wait 100
+expect shelf 1
+tapkey w0
+wait 200
+tap HOME
+wait 60
+turn PRESET 1
+turn PRESET -1
+wait 60
+tap SEL
+wait 60
+expect kshp0 0
+tap SAVE
+wait 100
+tapkey w0
+wait 100
+expect kshp0 5
+expect kshp1 20
+tap PLAY
+wait 2500
+expect peak_db_max <0
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 4500
+expect kshp0 5
+expect kshp1 20
+expect kshp2 -16
+expect kshp3 50

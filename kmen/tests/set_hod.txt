@@ -1,0 +1,28 @@
+# a die thrown says what is new: the tracks it touched, and it always touches some
+wait 4000
+tap PLAY
+wait 2500
+tap EDIT
+wait 300
+shot h_bici.png
+expect thrown 29
+wait 3000
+expect thrown -1
+tap LFO
+wait 200
+shot h_mel.png
+wait 3000
+tap GLO
+wait 200
+shot h_zvuky.png
+wait 3000
+tap ENV
+wait 200
+shot h_groove.png
+tapkey w0
+wait 60
+expect thrown -1
+press EDIT
+wait 400
+shot h_drzet.png
+release EDIT

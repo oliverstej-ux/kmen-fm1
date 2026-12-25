@@ -1,0 +1,17 @@
+wait 600
+master 4096
+tap PLAY
+tap ARP
+tap SEL
+key w0 down
+key w3 down
+wait 1000
+key w0 up
+key w3 up
+tap PLAY
+wait 4000
+peakreset
+wav stop_melhold.wav
+wait 1500
+wavstop
+expect peak_db_max -60

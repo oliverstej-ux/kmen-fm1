@@ -1,0 +1,16 @@
+wait 600
+master 4096
+tap PLAY
+wait 1500
+press FX
+wait 250
+key w14 down
+wait 400
+tap PLAY
+wait 100
+key w14 up
+release FX
+wait 4000
+wav hold_rev.wav
+wait 1500
+wavstop

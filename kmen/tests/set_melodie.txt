@@ -1,0 +1,85 @@
+# a melody from the knob; back again it is the same one; NOTES and LEAPS shape it and leave it as it was
+wait 600
+tap PLAY
+wait 600
+tap ARP
+tap ARP
+wait 60
+expect mode 8
+turn K1 1
+wait 60
+expect motif0 1
+turn K1 11
+wait 60
+expect motif0 12
+expect lpvel0.0 2
+expect lpnote0.0 0
+turn K1 5
+turn K1 -5
+wait 60
+expect motif0 12
+expect lpvel0.0 2
+# (one loop only: nothing else was taken)
+expect motif1 0
+turn K2 -25
+wait 60
+expect lpvel0.0 2
+turn K2 50
+wait 100
+turn K2 -25
+wait 60
+expect few6 0
+turn K3 -25
+wait 100
+expect wide6 -50
+turn K3 25
+wait 60
+expect wide6 0
+# a loop somebody played is never written over
+tap REC
+wait 60
+tapkey w2
+wait 60
+tap REC
+wait 60
+expect motif0 0
+turn K1 3
+wait 60
+expect motif0 0
+expect motif1 3
+# SEL tapped: the sound; SEL + a knob: it moves by itself
+tap SEL
+turn K1 5
+wait 60
+expect motif1 3
+press SEL
+turn K1 8
+release SEL
+wait 60
+expect mv6.0 0
+tap FX
+wait 60
+expect mode 9
+press SEL
+turn K1 8
+turn K3 -6
+release SEL
+wait 60
+tap ARP
+tap ARP
+wait 60
+expect mode 8
+expect mv6.0 40
+expect mv6.2 -30
+tap SEL
+# all of it kept with the project
+turn K2 -10
+tap PLAY
+wait 9000
+expect dirty 0
+reboot
+wait 1500
+expect few6 -20
+expect mv6.0 40
+expect mv6.2 -30
+expect motif1 3

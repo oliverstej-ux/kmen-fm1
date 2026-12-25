@@ -1,0 +1,118 @@
+wait 2600
+master 4096
+turn PRESET -1
+turn ALGO 1
+turn ALGO -1
+wait 700
+wav 0.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 1.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 2.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 3.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 4.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 5.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 6.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 7.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 8.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 9.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 10.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 11.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 12.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 13.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 14.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700
+wav 15.wav
+key w0 down
+wait 500
+key w0 up
+wavstop
+turn PRESET 1
+wait 700

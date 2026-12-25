@@ -1,0 +1,119 @@
+# the second eight drops (1.12): SEL + white 1-8 on the drops page; each winds up, lands, and all plays on. FAKE lands two beats after it was let go
+wait 4000
+tap PLAY
+wait 1000
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+expect bank 1
+press SEL
+wait 700
+shot a_menu.png
+key w0 down
+wait 30
+release SEL
+wait 1800
+expect gest 9
+shot k1.png
+key w0 up
+wait 500
+expect gest 9
+wait 800
+expect gest 0
+expect gdone 1
+wait 900
+press SEL
+wait 40
+key w1 down
+wait 1800
+expect gest 10
+shot k2.png
+key w1 up
+wait 700
+expect gest 0
+expect gdone 2
+wait 900
+press SEL
+wait 40
+key w2 down
+wait 1800
+expect gest 11
+shot k3.png
+key w2 up
+wait 700
+expect gest 0
+expect gdone 3
+wait 900
+press SEL
+wait 40
+key w3 down
+wait 1800
+expect gest 12
+shot k4.png
+key w3 up
+wait 700
+expect gest 0
+expect gdone 4
+wait 900
+press SEL
+wait 40
+key w4 down
+wait 1800
+expect gest 13
+shot k5.png
+key w4 up
+wait 700
+expect gest 0
+expect gdone 5
+wait 900
+press SEL
+wait 40
+key w5 down
+wait 1800
+expect gest 14
+shot k6.png
+key w5 up
+wait 700
+expect gest 0
+expect gdone 6
+wait 900
+press SEL
+wait 40
+key w6 down
+wait 1800
+expect gest 15
+shot k7.png
+key w6 up
+wait 700
+expect gest 0
+expect gdone 7
+wait 900
+press SEL
+wait 40
+key w7 down
+wait 1800
+expect gest 16
+shot k8.png
+key w7 up
+wait 700
+expect gest 0
+expect gdone 8
+wait 900
+press SEL
+wait 40
+release SEL
+tapkey w13
+wait 60
+press SEL
+wait 30
+tapkey w2
+release SEL
+wait 900
+expect gest 11
+wait 2600
+expect gest 0
+expect gdone 9
+expect playing 1

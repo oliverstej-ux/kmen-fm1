@@ -1,0 +1,13 @@
+wait 600
+master 4096
+tap PLAY
+wait 300
+tap GLO
+wait 6000
+tap PLAY
+wait 4000
+peakreset
+wav stop_GLO.wav
+wait 1500
+wavstop
+expect peak_db_max -60

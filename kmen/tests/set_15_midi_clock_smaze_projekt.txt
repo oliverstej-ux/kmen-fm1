@@ -1,0 +1,404 @@
+# a DAW/other box clocks us below 120 (or over 220) BPM, a knob is turned, we stop, the work saves itself: after a reboot it is gone
+wait 2500
+turn SELECT 10
+wait 50
+tap SAVE
+tapkey w4
+wait 100
+expect slot 5
+tap HOME
+midi FA 00 00
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 22
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+midi F8 00 00
+wait 23
+expect playing 1
+midi FC 00 00
+wait 300
+turn K3 10
+wait 9000
+expect playing 0
+expect dirty 0
+reboot
+wait 2500
+expect knob2 70

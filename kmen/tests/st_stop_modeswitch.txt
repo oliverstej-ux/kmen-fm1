@@ -1,0 +1,17 @@
+wait 600
+master 4096
+tap ARP
+tap ARP
+tap ARP
+turn K1 -9
+key w0 down
+wait 500
+tap HOME
+wait 100
+key w0 up
+wait 4000
+peakreset
+wav stop_modeswitch.wav
+wait 1500
+wavstop
+expect peak_db_max -60

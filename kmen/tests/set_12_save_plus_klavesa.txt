@@ -1,0 +1,14 @@
+# the reflex from other boxes: hold SAVE, press a slot key. Nothing saved, the kick muted, and an undo on top
+wait 2500
+tap PLAY
+wait 500
+expect on0 1
+press SAVE
+wait 100
+tapkey w0
+wait 400
+release SAVE
+wait 100
+expect mode 6
+expect slot 1
+expect on0 1

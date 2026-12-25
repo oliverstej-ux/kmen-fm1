@@ -1,0 +1,16 @@
+# add a bass step, mute the kick for a break, take the bass step back: the kick must stay muted
+wait 2500
+tap SEQ
+tapkey b1
+tapkey w0
+tap HOME
+tap PLAY
+wait 500
+tapkey w0
+wait 50
+expect on0 0
+press SAVE
+wait 500
+release SAVE
+wait 600
+expect on0 0

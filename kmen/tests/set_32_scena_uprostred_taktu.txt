@@ -1,0 +1,19 @@
+# OCT+ pressed on beat 2: the scene comes on the next beat, inside the bar
+wait 2500
+tap OCT+
+tap SEQ
+tapkey b0
+tapkey b8
+tapkey w0
+tap HOME
+tap OCT-
+wait 100
+tap PLAY
+wait 1950
+expect bar 1
+expect scene 0
+tap OCT+
+wait 450
+expect bar 1
+expect pend 0
+expect on0 1

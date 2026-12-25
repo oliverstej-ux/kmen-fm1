@@ -1,0 +1,56 @@
+# the four dice: held they ask, tapped they throw; each changes only its own
+wait 2500
+tap PLAY
+wait 1000
+press ENV
+wait 500
+tapkey w3
+release ENV
+wait 1200
+expect style 3
+expect mode 0
+# held without a key: nothing happens
+press ENV
+wait 700
+release ENV
+wait 900
+expect style 3
+# a melody: the drums and the style stay
+press SEL
+tapkey w6
+release SEL
+tap HOME
+press LFO
+wait 60
+tapkey w7
+release LFO
+wait 1200
+expect on6 1
+expect style 3
+expect sel 6
+# the drums of another style, the style stays
+press EDIT
+tapkey w1
+release EDIT
+wait 1200
+expect style 3
+# the sound of one track
+press GLO
+wait 60
+tapkey w1
+release GLO
+wait 60
+expect sel 1
+tap GLO
+tap EDIT
+tap LFO
+tap ENV
+wait 1500
+expect style 3
+expect playing 1
+# back: SAVE held
+press SAVE
+wait 500
+release SAVE
+wait 300
+expect playing 1

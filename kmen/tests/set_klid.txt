@@ -1,0 +1,55 @@
+# nothing moves by itself at the start; what is set moving is counted; HOME held: all still, held again: it goes on
+wait 4200
+expect evolve 0
+expect movers 0
+tap ENV
+wait 60
+tap PLAY
+wait 3000
+expect movers 0
+expect kmod0 0
+expect kmod2 0
+press SEL
+wait 40
+turn PRESET 5
+turn SELECT 5
+wait 40
+release SEL
+wait 60
+expect mut0 20
+expect trip 20
+expect movers 2
+press PLAY
+wait 600
+release PLAY
+wait 60
+expect playing 1
+expect evolve 3
+expect movers 3
+press SEL
+tap HOME
+release SEL
+wait 60
+expect movers 0
+expect evolve 0
+expect mut0 0
+expect trip 0
+expect playing 1
+wait 3000
+expect movers 0
+press SEL
+tap HOME
+release SEL
+wait 60
+expect mode 0
+expect evolve 3
+expect mut0 20
+# TRIP too, though HOME alone would have cleaned it
+expect trip 20
+expect movers 3
+# the autopilot off again: as it was before, not evolving
+press PLAY
+wait 600
+release PLAY
+wait 60
+expect evolve 0

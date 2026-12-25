@@ -1,0 +1,16 @@
+wait 600
+master 4096
+tap PLAY
+tap FX
+tap FX
+press SEL
+tapkey w1
+release SEL
+wait 500
+tap PLAY
+wait 4000
+peakreset
+wav stop_latch.wav
+wait 1500
+wavstop
+expect peak_db_max -60

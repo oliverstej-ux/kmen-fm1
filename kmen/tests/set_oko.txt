@@ -1,0 +1,44 @@
+# 1.05: the pictures that are left, one after another and round again; the eye large through several of its shapes and small over the tracks; the tale's list always has room
+wait 4200
+tap PLAY
+wait 600
+press SEL
+wait 40
+tap FX
+wait 300
+expect pict 17
+tap FX
+wait 300
+expect pict 18
+tap FX
+wait 300
+expect pict 19
+tap FX
+wait 900
+expect pict 20
+tap FX
+wait 300
+expect pict 15
+tap FX
+wait 300
+expect pict 16
+tap FX
+wait 300
+expect pict 13
+release SEL
+wait 9000
+expect listlost 0
+tap HOME
+wait 1500
+press SEL
+wait 40
+tap FX
+wait 60
+tap FX
+wait 100
+expect pict 0
+tap FX
+wait 100
+expect pict 17
+release SEL
+expect listlost 0

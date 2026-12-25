@@ -1,0 +1,43 @@
+# the hidden ones: large picture, SEL held, white 13 three times; again the next; the last leads back; leaving the picture puts them away
+wait 4200
+tap PLAY
+wait 600
+press SEL
+wait 40
+tap FX
+wait 60
+release SEL
+wait 300
+press SEL
+wait 40
+tapkey w12
+wait 60
+tapkey w12
+wait 60
+expect myth 0
+tapkey w12
+wait 60
+expect myth 1
+wait 1500
+shot s1.png
+tapkey w12
+wait 60
+expect myth 2
+wait 1500
+shot s2.png
+tapkey w12
+wait 1500
+expect myth 3
+shot s3.png
+tapkey w12
+wait 60
+expect myth 0
+tapkey w12
+wait 60
+release SEL
+wait 200
+expect myth 1
+expect playing 1
+tap HOME
+wait 300
+expect myth 0
