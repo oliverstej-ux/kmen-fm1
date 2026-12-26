@@ -15,7 +15,20 @@ Free tekno firmware for the **M-VAVE FM-1** groovebox. It plays the moment you s
 
 | Before you press PLAY | It dances | Before a drop | Sixteen drops |
 |---|---|---|---|
-| ![Quick guide on the main screen](docs/guide.png) | ![The being dances while the groove plays](docs/card.png) | ![Its bones lie down into a figure](docs/drop.png) | ![The DROPS page](docs/drops.png) |
+| ![Quick guide on the main screen](docs/guide.png) | ![The being dances while the groove plays](docs/dance.png) | ![Its bones lie down into a figure](docs/drop.png) | ![The DROPS page](docs/drops.png) |
+
+## How to play
+
+![The FM-1 panel with what every control does in KMEN](docs/controls.png)
+
+1. **Press PLAY.** The groove is ready. Hold PLAY and the autopilot plays for you.
+2. **White keys 1 to 8** bring tracks in and out: kick, bass, hat, clap, perc, acid, stab, drone.
+3. **Turn ALGORITHM** to take a track in your hand. The four knobs shape it, white keys 9 to 16 change its pattern.
+4. **Press ENV** for a whole new groove. Hold SAVE to get the old one back.
+5. **Hold black keys 1 to 10** for effects, as long as you hold.
+6. **Hold black key 11**, the tension climbs. Let go and the drop lands.
+
+Lost? **HOME** is the main screen, always. **Hold SEL** and the screen says what the keys do. The rest is in the [manual](docs/MANUAL.md) and on the [cheat sheet](docs/cheatsheet.pdf).
 
 ## Install
 
