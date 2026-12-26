@@ -12,5 +12,6 @@
   "cheat": "https://kmen.app/kmen-cheatsheet.pdf",
   "image": "docs/card.png",
   "color": "#ACFF00",
-  "sounds": "none"
+  "sounds": "none",
+  "verify": "hub-bdeff845"
 }
