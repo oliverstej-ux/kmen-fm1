@@ -11,7 +11,7 @@ Free tekno firmware for the **M-VAVE FM-1** groovebox. It plays the moment you s
 - Everything stays in key. Eight scenes to a project, sixteen projects.
 - A being on the screen that dances to what is playing.
 
-**[Play it in the browser](https://kmen.app)** · **[Watch the film](https://kmen.app/#film)** · **[Manual](docs/MANUAL.md)** · **[Cheat sheet, one A4](docs/cheatsheet.pdf)** · **[Download](https://github.com/oliverstej-ux/kmen-fm1/releases/latest)**
+**[Play it in the browser](https://kmen.app)** · **[Watch the film](https://kmen.app/#film)** · **[Manual](docs/MANUAL.md)** · **[Cheat sheet, one A4](docs/cheatsheet.pdf)** · **[Download](https://github.com/oliverstej-ux/kmen-fm1/releases/latest)** · **[Instagram](https://www.instagram.com/kmen.app/)** · **[YouTube](https://www.youtube.com/@kmen_app)**
 
 | Before you press PLAY | It dances | Before a drop | Sixteen drops |
 |---|---|---|---|
@@ -72,3 +72,5 @@ KMEN is by spiralshawty. The code is written and tested together with Claude, an
 This is independent firmware, not M-VAVE's. You install it at your own risk.
 
 Questions, broken things: spiralshawty@gmail.com
+
+Videos and new drops: [Instagram @kmen.app](https://www.instagram.com/kmen.app/) and [YouTube @kmen_app](https://www.youtube.com/@kmen_app)
